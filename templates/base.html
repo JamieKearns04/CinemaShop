@@ -20,12 +20,14 @@
 </head>
 <body>
     {% include 'navbar.html' %}
+
+    <!--Navbar JS file-->
+    <script src="{% static 'js/navbar.js' %}"></script>
 </body>
 
 {% block content %}
 {% endblock content %}
 
-<!--Navbar JS file-->
-<script src="{% static 'js/navbar.js' %}"></script>
+
 
 </html>
