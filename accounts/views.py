@@ -1,0 +1,36 @@
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, UpdateView, DetailView, TemplateView
+from .forms import CustomUserCreationForm, StockUpdateForm
+#from .models import Profile, Console
+from django.contrib.auth import login
+from django.contrib.auth.models import Group
+from django.shortcuts import redirect, get_object_or_404 ,render
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib.auth.decorators import login_required
+# Create your views here.
+
+class SignUpView(CreateView):
+    form_class = CustomUserCreationForm
+    success_url = reverse_lazy('login')
+    template_name = 'registration/signup.html'
+    
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        customer_group, created = Group.objects.get_or_create(name='Customer')
+        self.object.groups.add(customer_group)
+        login(self.request, self.object)
+
+        Profile.objects.create(user=self.object)
+        return redirect('accounts:edit_profile', pk=self.object.pk)
+    
+class ProfileEditView(LoginRequiredMixin, UpdateView):
+    model = Profile
+    template_name = 'registration/edit_profile.html'
+    fields = ['fav_game', 'f_name', 'l_name', 'gender', 'fav_game']
+    
+    def get_object(self, queryset=None):
+        return get_object_or_404(Profile, user=self.request.user)
+    
+class ProfilePageView(DetailView):
+    model = Profile
+    template_name = 'registration/user_profile.html'
