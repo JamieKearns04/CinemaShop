@@ -4,10 +4,11 @@ from django.urls import reverse
 
 # Create your models here.
 class Showing(models.Model):
+    time_string = models.CharField(max_length=20, default="00:00")
     time = models.DateTimeField(blank=True, null=True)
 
     def __str__(self):
-        return self.name
+        return self.time_string
 
 class Movie(models.Model):
     id = models.UUIDField(
@@ -29,11 +30,8 @@ class Movie(models.Model):
     updated = models.DateTimeField(auto_now=True, blank = True, null= True)
 
     # Foerign Key for which showing of the movie eg. 12pm, 3pm etc.
-    movie_showing = models.ForeignKey(Showing, 
-        blank=True, 
-        null=True, 
-        on_delete=models.CASCADE
-    )
+    movie_showing = models.ManyToManyField(Showing)
+    
     class Meta:
         ordering = ('title',)
         verbose_name = 'movie'
@@ -43,7 +41,7 @@ class Movie(models.Model):
         return self.title
 
     def get_absolute_url(self):
-        return reverse('console_detail', args=[str(self.id)])
+        return reverse('movie_detail', args=[str(self.id)])
 
 
 
