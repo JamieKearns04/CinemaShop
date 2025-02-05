@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'pages',
     'accounts',
+    'movies',
     #3rd party
     'crispy_forms',
     'crispy_bootstrap5',
