@@ -1,7 +1,7 @@
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, UpdateView, DetailView, TemplateView
-from .forms import CustomUserCreationForm, StockUpdateForm
-#from .models import Profile, Console
+from .forms import CustomUserCreationForm
+from .models import Profile #, Movie
 from django.contrib.auth import login
 from django.contrib.auth.models import Group
 from django.shortcuts import redirect, get_object_or_404 ,render
@@ -26,7 +26,7 @@ class SignUpView(CreateView):
 class ProfileEditView(LoginRequiredMixin, UpdateView):
     model = Profile
     template_name = 'registration/edit_profile.html'
-    fields = ['fav_game', 'f_name', 'l_name', 'gender', 'fav_game']
+    fields = ['f_name', 'l_name', 'gender'] #add 'fav_movie' when movies model built
     
     def get_object(self, queryset=None):
         return get_object_or_404(Profile, user=self.request.user)
