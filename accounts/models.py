@@ -8,7 +8,7 @@ from django.urls import reverse
 
 class CustomUser(AbstractUser):
     age = models.PositiveBigIntegerField(null=True, blank = True)
-    date_of_birth = models.DateField(default="0000-00-00", blank=False, null=False)
+    date_of_birth = models.DateField(blank=True, null=True)
     
     
 class Profile(models.Model):
@@ -18,7 +18,7 @@ class Profile(models.Model):
         on_delete=models.CASCADE,
     )
     email = models.CharField(max_length=255, null=True, blank=False)
-    fav_movie = models.ForeignKey(Movie, null=True, blank=True,on_delete=models.SET_NULL)
+    #fav_movie = models.ForeignKey(Movie, null=True, blank=True,on_delete=models.SET_NULL)
     f_name = models.CharField(max_length=255, null=True, blank=True)
     l_name = models.CharField(max_length=255, null=True, blank=True)
     GENDER_CHOICES = [

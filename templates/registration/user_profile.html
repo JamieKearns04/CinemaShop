@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}User Profile{% endblock title %}
+{% block content %}
+
+<p class="page_route">
+    <a href="{%url 'home' %}">Home</a> /
+    <a href="{% url 'accounts:show_profile' user.profile.pk %}">Profile</a>
+</p>
+
+<div class="profile-container">
+    <div id="welcome_user" class="row w-100">
+        <div class="col">
+            <h1>Welcome, {{ user.username }}</h1>
+        </div>
+    </div>
+    <div class="profile-info">
+        <div class="row">
+            <div class="col">
+                <p>
+                    <strong>Full Name: </strong>{{ user.profile.f_name }} {{ user.profile.l_name }}
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <p>
+                    <strong>Email: </strong>{{ user.email }}
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <p>
+                    <strong>Gender: </strong>{{ user.profile.get_gender_display }}
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <p>
+                    <strong>Favorite Game:</strong> {{ user.profile.fav_game }}
+                </p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <p>
+                    <strong>Favorite Console:</strong> {{ user.profile.fav_console }}
+                </p>
+            </div>
+        </div>
+        <div id="edit_profile_btn" class="row">
+            <div class="col-8 mx-auto">
+                <a class="w-100 btn bg-success" href="{% url 'accounts:edit_profile' user.profile.pk %}">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+

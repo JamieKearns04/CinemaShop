@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm
 from .models import CustomUser, Profile
-from consoles.models import Console
+#from consoles.models import Console
 
 class CustomUserCreationForm(UserCreationForm):
     class Meta:
@@ -16,11 +16,11 @@ class CustomUserChangeForm(UserChangeForm):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ['fav_movie', 'fav_console', 'gender','f_name','l_name']
+        fields = ['gender','f_name','l_name'] #add 'fav_movie' when movies model built
         
         labels= {
             'f_name': 'First Name',
             'l_name': 'Last Name',
-            'fav_movie': 'Favorite Console',
+            'fav_movie': 'Favorite Movie',
             'gender': 'Gender',
         }

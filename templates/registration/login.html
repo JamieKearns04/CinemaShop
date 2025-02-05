@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Log In{% endblock title %}
+
+{% block content %}
+
+<p class="page_route">
+  <a href="{%url 'home' %}">Home</a> /
+  <a href="{% url 'login' %}">Log In</a>
+</p>
+
+<div class="form-group">
+  <form method="POST">
+      {% csrf_token %}
+      <div class="profile_login-container">
+
+          <div id="login_title" class="row w-100">
+              <div class="col">
+                  <h1>Log In</h1>
+              </div>
+          </div>
+          <div class="profile_login">
+              <div class="row w-100 mx-auto">
+                <div class="col">
+                  <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+                      <div class="col-3">
+                          <p>
+                              <strong>Username: </strong>
+                          </p>
+                      </div>
+                      <div class="col-4">
+                          <p>
+                              {{ form.username }}
+                          </p>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-3">
+                          <p>
+                              <strong>Password: </strong>
+                          </p>
+                      </div>
+                      <div class="col-4">
+                          <p>
+                              {{ form.password }}
+                          </p>
+                      </div>
+                    </div>
+
+                    <div id="submit_btn" class="row">
+                      <div class="col-8 mx-auto">
+                          <input class="btn btn-success w-100" type="submit" value="Log In">
+                      </div>
+                  </div>
+                  </form>
+                </div>
+              </div>
+          </div>
+      </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile{% endblock title %}
+{% block content %}
+
+<p class="page_route">
+    <a href="{%url 'home' %}">Home</a> /
+    <a href="{% url 'accounts:show_profile' user.profile.pk %}">Profile</a> / 
+    <a href="{% url 'accounts:edit_profile' user.profile.pk %}">Edit Profile</a>
+</p>
+
+
+
+{% if user.is_authenticated %}
+<div class="form-group">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="profile-container">
+
+            <div id="edit_user_name" class="row w-100">
+                <div class="col">
+                    <h1>Edit Profile</h1>
+                </div>
+            </div>
+            <div class="profile-info">
+                <div class="row">
+                    <div class="col-3">
+                        <p>
+                            <strong>First Name: </strong>
+                        </p>
+                    </div>
+                    <div class="col-4">
+                        <p>
+                            {{ form.f_name }}
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-3">
+                        <p>
+                            <strong>Last Name: </strong>
+                        </p>
+                    </div>
+                    <div class="col-4">
+                        <p>
+                            {{ form.l_name }}
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-3">
+                        <p>
+                            <strong>Gender </strong>
+                        </p>
+                    </div>
+                    <div class="col-4">
+                        <p>
+                            {{ form.gender }}
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-3">
+                        <p>
+                            <strong>Favorite Game: </strong>
+                        </p>
+                    </div>
+                    <div class="col-4">
+                        <p>
+                            {{ form.fav_game }}
+                        </p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-3">
+                        <p>
+                            <strong>Favorite Console: </strong>
+                        </p>
+                    </div>
+                    <div class="col-4">
+                        <p>
+                            {{ form.fav_console }}
+                        </p>
+                    </div>
+                </div>
+                <div id="submit_btn" class="row">
+                    <div class="col-8 mx-auto">
+                        <input class="btn btn-success w-100" type="submit" value="Update Profile">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% else %}
+    <p>You're not allowed here</p>
+{% endif %}
+{% endblock content %}
+
