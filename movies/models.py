@@ -30,7 +30,7 @@ class Movie(models.Model):
     updated = models.DateTimeField(auto_now=True, blank = True, null= True)
 
     # Foerign Key for which showing of the movie eg. 12pm, 3pm etc.
-    movie_showing = models.ManyToManyField(Showing)
+    showing = models.ManyToManyField(Showing)
     
     class Meta:
         ordering = ('title',)
