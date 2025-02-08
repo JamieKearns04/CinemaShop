@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Movies{% endblock title %}
+{% block content %}
+
+<p class="page_route">
+    <a href="{%url 'home' %}">Home</a> /
+    <a href="{% url 'movie_list' %}">All Movies</a>
+</p>
+
+<div class="row">
+
+    <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
+        {% if console.cover %}
+        
+        {% endif %}
+
+        <div class="col-12" id="console_entry">
+            <h3><a id="" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h3>
+
+            <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
+            <p><strong>Description: </strong>{{ movie.description|truncatechars:37 }}</p>
+
+            <div class="row pt-2">
+                <div class="col-6">
+                    <p><strong>Adult Price: </strong>€{{ movie.adult_price }}</p>
+                    <p><strong>Child Price: </strong>€{{ movie.child_price }}</p>
+                </div>
+
+            </div>
+        </div>
+
+        {% for showing in movie.showing.all %}
+            
+            <div class="row pt-2">
+                <div class="col-6">
+                    <p><strong>{{ showing.time_string }}</strong></p>
+                </div>
+            </div>
+
+        {% empty %}
+            
+        <div class="row pt-2">
+            <div class="col-12">
+                <p><strong>No showtimes available</strong></p>
+            </div>
+        </div>
+            
+        {% endfor %}
+    </div>
+
+    
+</div>
+{% endblock content %}

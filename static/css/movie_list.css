@@ -1,0 +1,28 @@
+
+.movieTtitle{
+    text-decoration: none;
+    color: black;
+    transition: all 0.25s ease-in-out;
+}
+
+.movieContainer{
+    background-color: rgb(221, 211, 211);
+    border-bottom-right-radius: 1rem;
+    border-bottom-left-radius: 1rem;
+    padding: 1rem;
+    margin: 2rem;
+
+    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+
+}
+
+.movieEntry p{
+    margin: 0rem;
+}
+
+.movieContainer:hover{
+    .movieTtitle{
+        text-decoration: none;
+        color: red;
+    }
+}
