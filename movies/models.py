@@ -1,6 +1,8 @@
 import uuid
 from django.db import models
 from django.urls import reverse
+from imagekit.models import ImageSpecField
+from imagekit.processors import ResizeToFill
 
 # Create your models here.
 class Showing(models.Model):
@@ -9,6 +11,7 @@ class Showing(models.Model):
 
     def __str__(self):
         return self.time_string
+
 
 class Movie(models.Model):
     id = models.UUIDField(
@@ -20,11 +23,19 @@ class Movie(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     publisher = models.CharField(max_length=200)
+    image = models.ImageField(upload_to='movie_images', blank=True)
+
 
     adult_price = models.DecimalField(max_digits=6, decimal_places=2)
     child_price = models.DecimalField(max_digits=6, decimal_places=2)
 
-    cover = models.ImageField(upload_to='covers/', blank=True)
+    cover = ImageSpecField( 
+        source='image', 
+        processors=[ResizeToFill(250, 350)],
+        format='png',
+        options={'quality':60}
+    )
+
     available = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True, blank = True, null= True)
     updated = models.DateTimeField(auto_now=True, blank = True, null= True)
