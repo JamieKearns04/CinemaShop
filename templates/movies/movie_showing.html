@@ -1,1 +1,36 @@
-hello world
+{% extends 'base.html' %}
+{% block title %}Movies{% endblock title %}
+{% block content %}
+
+<p class="page_route">
+    <a href="{%url 'home' %}">Home</a> /
+    <a href="{% url 'movie_list' %}">All Movies</a>
+</p>
+
+<div class="row">
+
+    <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
+        {% if showing.movie.image %}
+        
+        {% endif %}
+
+        <div class="col-12" id="console_entry">
+            <h3>{{ showing.movie.title }}</h3>
+
+            <p><strong>Publisher: </strong>{{ showing.movie.publisher }}</p>
+            <p><strong>Description: </strong>{{ showing.movie.description|truncatechars:37 }}</p>
+
+            <div class="row pt-2">
+                <div class="col-6">
+                    <p><strong>Adult Price: </strong>€{{ showing.movie.adult_price }}</p>
+                    <p><strong>Child Price: </strong>€{{ showing.movie.child_price }}</p>
+                </div>
+            </div>
+        </div>
+        <p><strong>Showing: </strong>€{{ showing.time_string }}</p>
+        
+    </div>
+
+    
+</div>
+{% endblock content %}

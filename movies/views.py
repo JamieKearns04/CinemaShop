@@ -21,5 +21,4 @@ class ShowingDetailView(DetailView):
     model = Showing
     template_name = 'movies/movie_showing.html'
     context_object_name = 'showing'
-
     
