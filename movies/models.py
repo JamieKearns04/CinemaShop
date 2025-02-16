@@ -12,6 +12,9 @@ class Showing(models.Model):
     def __str__(self):
         return self.time_string
 
+    def get_absolute_url(self):
+        return reverse('movie_showing', args=[str(self.id)])
+
 
 class Movie(models.Model):
     id = models.UUIDField(
@@ -41,7 +44,7 @@ class Movie(models.Model):
     updated = models.DateTimeField(auto_now=True, blank = True, null= True)
 
     # Foerign Key for which showing of the movie eg. 12pm, 3pm etc.
-    showing = models.ManyToManyField(Showing)
+    showing = models.ManyToManyField(Showing, related_name='movies')
     
     class Meta:
         ordering = ('title',)

@@ -14,3 +14,12 @@ class MovieListView(ListView):
 class MovieDetailView(DetailView):
     model = Movie
     template_name = 'movies/movie_detail.html'
+    context_object_name = 'movie'
+
+    
+class ShowingDetailView(DetailView):
+    model = Showing
+    template_name = 'movies/movie_showing.html'
+    context_object_name = 'showing'
+
+    
