@@ -5,17 +5,6 @@ from imagekit.models import ImageSpecField
 from imagekit.processors import ResizeToFill
 
 # Create your models here.
-class Showing(models.Model):
-    time_string = models.CharField(max_length=20, default="00:00")
-    time = models.DateTimeField(blank=True, null=True)
-
-    def __str__(self):
-        return self.time_string
-
-    def get_absolute_url(self):
-        return reverse('movie_showing', args=[str(self.id)])
-
-
 class Movie(models.Model):
     id = models.UUIDField(
         primary_key=True,
@@ -27,11 +16,8 @@ class Movie(models.Model):
     description = models.TextField(blank=True)
     publisher = models.CharField(max_length=200)
     image = models.ImageField(upload_to='movie_images', blank=True)
-
-
     adult_price = models.DecimalField(max_digits=6, decimal_places=2)
     child_price = models.DecimalField(max_digits=6, decimal_places=2)
-
     cover = ImageSpecField( 
         source='image', 
         processors=[ResizeToFill(250, 350)],
@@ -42,9 +28,6 @@ class Movie(models.Model):
     available = models.BooleanField(default=True)
     created = models.DateTimeField(auto_now_add=True, blank = True, null= True)
     updated = models.DateTimeField(auto_now=True, blank = True, null= True)
-
-    # Foerign Key for which showing of the movie eg. 12pm, 3pm etc.
-    showing = models.ManyToManyField(Showing, related_name='movies')
     
     class Meta:
         ordering = ('title',)
@@ -57,6 +40,23 @@ class Movie(models.Model):
     def get_absolute_url(self):
         return reverse('movie_detail', args=[str(self.id)])
 
+
+class Showing(models.Model):
+    time_string = models.CharField(max_length=20, default="00:00")
+    time = models.DateTimeField(blank=True, null=True)
+    screen_no = models.CharField(max_length=20, default="Not Set")
+    movie = models.ForeignKey(Movie, 
+        related_name='showings',
+        blank=True, 
+        null=True, 
+        on_delete=models.CASCADE
+    )
+
+    def __str__(self):
+        return self.time_string
+
+    def get_absolute_url(self):
+        return reverse('movie_showing', args=[str(self.id)])
 
 
 
