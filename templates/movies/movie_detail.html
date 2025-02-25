@@ -8,27 +8,37 @@
 </p>
 
 <div class="row">
-
-    <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
-        {% if movie.image %}
-        
-        {% endif %}
-
-        <div class="col-12" id="console_entry">
-            <h3><a id="" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h3>
-
-            <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
-            <p><strong>Description: </strong>{{ movie.description|truncatechars:37 }}</p>
-
-            <div class="row pt-2">
-                <div class="col-6">
-                    <p><strong>Adult Price: </strong>€{{ movie.adult_price }}</p>
-                    <p><strong>Child Price: </strong>€{{ movie.child_price }}</p>
-                </div>
-
+    <div class="col">
+        <div class="row">
+            <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
+                {% if movie.image %}
+                    <div id="img_container" class="row">
+                        <div id="cover" class="col-12 mx-auto d-flex justify-content-center">
+                            <img src="{{ movie.cover.url }}" alt="{{ movie.title }}">
+                        </div>
+                    </div>
+                {% endif %}
             </div>
         </div>
+        <div class="row">
+            <div class="col-12" id="movie_title_detail">
+                <h3 class="movieTitle">{{ movie.title }}</h3>
 
+                <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
+                <p><strong>Description: </strong>{{ movie.description }}</p>
+
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><strong>Adult Price: </strong>€{{ movie.adult_price }}</p>
+                        <p><strong>Child Price: </strong>€{{ movie.child_price }}</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <h5>Available Showings</h5>
         {% for showing in movie.showings.all %}
             
             <div class="row pt-2">
@@ -39,15 +49,13 @@
 
         {% empty %}
             
-        <div class="row pt-2">
-            <div class="col-12">
-                <p><strong>No showtimes available</strong></p>
+            <div class="row pt-2">
+                <div class="col-12">
+                    <p><strong>No showtimes available</strong></p>
+                </div>
             </div>
-        </div>
             
         {% endfor %}
     </div>
-
-    
 </div>
 {% endblock content %}
