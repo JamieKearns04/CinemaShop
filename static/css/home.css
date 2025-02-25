@@ -5,10 +5,3 @@
     object-fit: cover;
     border-radius: 30px;
 }
-.gallery-top {
-    width: 100%;
-    height: 500px; /* Adjust height as needed */
-}
-.swiper-button-next, .swiper-button-prev {
-    color: #fff; /* Adjust button color if needed */
-}
