@@ -20,46 +20,6 @@
                     looking for a fun evening out, you’ll find plenty to love here. Find out why our program is
                     literally the best cinematic experience you will ever have. See you at the movies!
                 </p>
-                <div class="swiper-container gallery-top">
-                    <div class="swiper-wrapper">
-                        {% for image in image_list %}
-                        <div class="swiper-slide">
-                            <img src="media/movie_images/FpmyRJ2XwAAACsN.png" alt="Gallery Image 1"
-                                style="width: 100%; height: auto;">
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-                <!-- Add Pagination -->
-                <div class="swiper-pagination"></div>
-                <!-- Add Navigation -->
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
-            </div>
-        </div>
-    </div>
-    </div>
-
-    <!-- Swiper JS -->
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
-    <script>
-        var galleryTop = new Swiper('.gallery-top', {
-            spaceBetween: 10,
-            loop: true,
-            loopedSlides: 5, // looped slides should be the same
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            },
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            observer: true,
-            observeParents: true,
-            observeSlideChildren: true
-        });
-    </script>
 
     <!-- Bootstrap JavaScript Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
