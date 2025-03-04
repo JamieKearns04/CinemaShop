@@ -44,7 +44,7 @@ class Movie(models.Model):
 class Showing(models.Model):
     time_string = models.CharField(max_length=20, default="00:00")
     time = models.DateTimeField(blank=True, null=True)
-    screen_no = models.CharField(max_length=20, default="Not Set")
+    cinema_room = models.ForeignKey('booking.CinemaRoom', on_delete=models.CASCADE)
     movie = models.ForeignKey(Movie, 
         related_name='showings',
         blank=True, 

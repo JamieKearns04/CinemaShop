@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'pages',
     'accounts',
     'movies',
+    'booking',
     #3rd party
     'crispy_forms',
     'crispy_bootstrap5',
@@ -147,3 +148,6 @@ LOGOUT_REDIRECT_URL = 'home'
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+STRIPE_PUBLIC_KEY = 'pk_test_51QKU5lP7kyf8t6QwAbqeNSk9mH9vJRaXHU1UcrbX2Uc4LknLjila42XcyQp6mV5jNjMfb3bIsRkzKMI1gebWfKU700FYwYvrgS'
+STRIPE_SECRET_KEY = 'sk_test_51QKU5lP7kyf8t6QwefD0hC6B66Uag78vzwg5RqXOTsaL5M1kkQGMEidVxMUNqc9bArGg6mrc993tC4b3FgnD57jd00h570ZG9C'

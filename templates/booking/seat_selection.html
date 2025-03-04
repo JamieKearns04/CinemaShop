@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Booking{% endblock title %}
+{% block content %}
+
+<h1>Book Seats for {{ showing.movie.title }}</h1>
+<h3>Time: {{ showing.time }}</h3>
+<h3>Screen: {{ showing.cinema_room.name }}</h3>
+
+<form method="post" action="{% url 'process_booking' %}">
+  {% csrf_token %}
+  <input type="hidden" name="showing_id" value="{{ showing.id }}">
+  
+  <h2>Available Seats:</h2>
+  <div class="seats">
+    {% for seat in available_seats %}
+      <div class="seat">
+        <input type="checkbox" name="seats" value="{{ seat.id }}" id="seat-{{ seat.id }}">
+        <label for="seat-{{ seat.id }}">Seat {{ seat.seat_number }}</label>
+        <select name="ticket_type_{{ seat.id }}">
+          <option value="adult">Adult ({{ showing.movie.adult_price }})</option>
+          <option value="child">Child ({{ showing.movie.child_price }})</option>
+        </select>
+      </div>
+    {% endfor %}
+  </div>
+  
+  <button type="submit">Book Selected Seats</button>
+</form>
+
+{% endblock content %}

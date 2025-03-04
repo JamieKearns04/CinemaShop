@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Booking Confirmed!</h1>
+  <p>Thank you for booking with us. Here are your tickets:</p>
+
+  {% for ticket in booking.ticket_set.all %}
+    <div class="ticket">
+      <h3>Ticket for {{ ticket.booking.showing.movie.title }}</h3>
+      <p>Seat: {{ ticket.seat.seat_number }}</p>
+      <p>Screen: {{ ticket.booking.showing.cinema_room.name }}</p>
+      <p>Time: {{ ticket.booking.showing.time }}</p>
+      <p>Ticket Type: {{ ticket.get_ticket_type_display }}</p>
+      <p>Price: €{{ ticket.price }}</p>
+      <img src="{{ ticket.qr_code.url }}" alt="QR Code for Seat {{ ticket.seat.seat_number }}">
+    </div>
+    <hr>
+  {% endfor %}
+
+  <a href="{% url 'home' %}">Return to Home</a>
+{% endblock %}
