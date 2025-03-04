@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Cancelled{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Booking Cancelled</h4>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Your booking has been cancelled.</p>
+                    <p>The payment process was not completed, so no charges have been made to your account.</p>
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'home' %}" class="btn btn-primary">Return to Homepage</a>
+                        <a href="{% url 'movies:movie_list' %}" class="btn btn-outline-secondary ml-2">Browse Movies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

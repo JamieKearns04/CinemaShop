@@ -28,7 +28,8 @@
             </div>
         </div>
         <p><strong>Showing: </strong>{{ showing.time_string }}</p>
-        <p><strong>Screen No: </strong>{{ showing.screen_no }}</p>
+        <p><strong>{{ showing.screen_no }}</strong></p>
+        <a href="{% url 'seat_selection' showing.id %}">Book Now</a>
 
     </div>
 
