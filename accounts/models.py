@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from django.urls import reverse
 import uuid
 import os
-# from consoles.models import Console
+from movies.models import Movie
 
 # Create your models here.
 
@@ -20,7 +20,7 @@ class Profile(models.Model):
         on_delete=models.CASCADE,
     )
     email = models.CharField(max_length=255, null=True, blank=False)
-    #fav_movie = models.ForeignKey(Movie, null=True, blank=True,on_delete=models.SET_NULL)
+    fav_movie = models.ForeignKey(Movie, null=True, blank=True,on_delete=models.SET_NULL)
     f_name = models.CharField(max_length=255, null=True, blank=True)
     l_name = models.CharField(max_length=255, null=True, blank=True)
     GENDER_CHOICES = [
