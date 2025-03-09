@@ -13,7 +13,10 @@
             {% if user.profile %}
                 <li><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
                 <li><a href="{% url 'password_change' %}">Change Password</a></li>
-                <li class="hideOnMobile"><a href="#">Log Out</a></li>
+                <form action="{% url 'accounts:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
             {% endif %}
         {% else %}
             <li><a href="{% url 'login' %}">Login</a></li>
@@ -29,7 +32,10 @@
             {% if user.profile %}
                 <li class="hideOnMobile"><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
                 <li class="hideOnMobile"><a href="{% url 'password_change' %}">Change Password</a></li>
-                <li class="hideOnMobile"><a href="#">Log Out</a></li>
+                <form action="{% url 'accounts:logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
             {% endif %}
         {% else %}
             <li class="hideOnMobile"><a href="{% url 'login' %}">Login</a></li>
