@@ -6,41 +6,39 @@
                 <svg class="close-menu-button" xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#e8eaed"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
             </a>
         </li>
+        <li><a href="#">The Pictures</a></li>
+        <li><a href="{% url 'movie_list' %}">Movies</a></li>
+        <li><a href="#">About</a></li>
         {% if user.is_authenticated %}
-        {% if user.profile %}
-        <li><a href="#">The Pictures</a></li>
-        <li><a href="{% url 'movie_list' %}">Movies</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
-        <li><a href="{% url 'password_change' %}">Change Password</a></li>
-        {% endif %}
+            {% if user.profile %}
+                <li><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
+                <li><a href="{% url 'password_change' %}">Change Password</a></li>
+                <li class="hideOnMobile"><a href="#">Log Out</a></li>
+            {% endif %}
         {% else %}
-        <li><a href="#">The Pictures</a></li>
-        <li><a href="{% url 'movie_list' %}">Movies</a></li>
-        <li><a href="#">About</a></li>
-        <li><a href="{% url 'login' %}">Login</a></li>
-        <li><a href="{% url 'accounts:signup' %}">Sign Up</a></li>
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'accounts:signup' %}">Sign Up</a></li>
         {%endif%}
     </ul>
 
-    
     <ul>
-        {% if user.is_authenticated %}
-        {% if user.profile %}
         <li><a href="#">The Pictures</a></li>
         <li class="hideOnMobile"><a href="{% url 'movie_list' %}">Movies</a></li>
         <li class="hideOnMobile"><a href="#">About</a></li>
-        <li class="hideOnMobile"><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
-        <li class="hideOnMobile"><a href="{% url 'password_change' %}">Change Password</a></li>
-        {% endif %}
+        {% if user.is_authenticated %}
+            {% if user.profile %}
+                <li class="hideOnMobile"><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
+                <li class="hideOnMobile"><a href="{% url 'password_change' %}">Change Password</a></li>
+                <li class="hideOnMobile"><a href="#">Log Out</a></li>
+            {% endif %}
         {% else %}
-        <li class="hideOnMobile"><a href="{% url 'login' %}">Login</a></li>
-        <li class="hideOnMobile"><a href="{% url 'accounts:signup' %}">Sign Up</a></li>
-        <li class="menu-button" onclick="showSidebar()">
-            <a href="">
-                <svg class="hamburger-button" xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#e8eaed"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
-            </a>
-        </li>
+            <li class="hideOnMobile"><a href="{% url 'login' %}">Login</a></li>
+            <li class="hideOnMobile"><a href="{% url 'accounts:signup' %}">Sign Up</a></li>
+            <li class="menu-button" onclick="showSidebar()">
+                <a href="">
+                    <svg class="hamburger-button" xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#e8eaed"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
+                </a>
+            </li>
         {% endif %}
     </ul>
 </nav>

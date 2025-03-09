@@ -1,6 +1,7 @@
 nav{
-    background-color: white;
-    box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.1);
+    color: white;
+    box-shadow: 3px 3px 4px rgba(255, 255, 255, 0.289);
+    background-color: #8e518d;
 }
 
 nav ul {

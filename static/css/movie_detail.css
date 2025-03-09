@@ -1,0 +1,9 @@
+
+.movie_detail_container {
+    padding-left: 4rem;
+    padding-top: 2rem;
+    background-color: #adfcf9;
+    border-top-right-radius: 2rem;
+    border-bottom-right-radius: 2rem;
+    color: black;
+}
