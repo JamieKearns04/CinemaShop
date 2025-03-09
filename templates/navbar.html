@@ -13,6 +13,10 @@
         <li><a href="#">About</a></li>
         <li><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
         <li><a href="{% url 'password_change' %}">Change Password</a></li>
+        <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
         {% endif %}
         {% else %}
         <li><a href="#">The Pictures</a></li>
@@ -32,6 +36,10 @@
         <li class="hideOnMobile"><a href="#">About</a></li>
         <li class="hideOnMobile"><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
         <li class="hideOnMobile"><a href="{% url 'password_change' %}">Change Password</a></li>
+        <form action="{% url 'accounts:logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
         {% endif %}
         {% else %}
         <li class="hideOnMobile"><a href="{% url 'login' %}">Login</a></li>

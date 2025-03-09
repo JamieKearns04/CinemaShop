@@ -26,7 +26,7 @@ class SignUpView(CreateView):
 class ProfileEditView(LoginRequiredMixin, UpdateView):
     model = Profile
     template_name = 'registration/edit_profile.html'
-    fields = ['f_name', 'l_name', 'gender', 'fav_movie'] #add 'fav_movie' when movies model built
+    fields = ['f_name', 'l_name', 'gender', 'fav_movie']
     
     def get_object(self, queryset=None):
         return get_object_or_404(Profile, user=self.request.user)
