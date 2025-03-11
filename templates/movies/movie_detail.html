@@ -39,23 +39,165 @@
     </div>
     <div class="showings col-4">
         <h5>Available Showings</h5>
-        {% for showing in movie.showings.all %}
-            
-            <div class="row pt-2">
-                <div class="col-6">
-                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>#
-                </div>
-            </div>
 
-        {% empty %}
-            
-            <div class="row pt-2">
-                <div class="col-12">
-                    <p><strong>No showtimes available</strong></p>
+        <h5>Monday</h5>
+        {% with found_monday_showing=False %}
+        {% for showing in movie.showings.all %}
+            {% if showing.day == 'Monday' %}
+                {% with found_monday_showing=True %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                    </div>
                 </div>
-            </div>
-            
+                {% endwith %}
+            {% endif %}
+            {% if not found_monday_showing %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p>No Showings Available</p>
+                    </div>
+                </div>
+            {% endif %}
         {% endfor %}
+        {% endwith %}
+
+        <h5>Tuesday</h5>
+        {% with found_tuesday_showing=False %}
+        {% for showing in movie.showings.all %}
+            {% if showing.day == 'Tuesday' %}
+                {% with found_tuesday_showing=True %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                    </div>
+                </div>
+                {% endwith %}
+            {% endif %}
+            {% if not found_tuesday_showing %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p>No Showings Available</p>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        {% endwith %}
+
+        <h5>Wednesday</h5>
+        {% with found_wednesday_showing=False %}
+        {% for showing in movie.showings.all %}
+            {% if showing.day == 'Wednesday' %}
+                {% with found_wednesday_showing=True %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                    </div>
+                </div>
+                {% endwith %}
+            {% endif %}
+            {% if not found_wednesday_showing %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p>No Showings Available</p>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        {% endwith %}
+
+        <h5>Thursday</h5>
+        {% with found_thursday_showing=False %}
+            {% for showing in movie.showings.all %}
+                {% if showing.day == 'Thursday' %}
+                    
+                    <div class="row pt-2">
+                        <div class="col-6">
+                            <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                        </div>
+                    </div>
+
+                    {% with found_thursday_showing=True %}
+                    {% endwith %}
+                    
+                {% endif %}
+            {% endfor %}
+
+            {% if not found_thursday_showing %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p>No Showings Available</p>
+                    </div>
+                </div>
+            {% endif %}
+        
+        {% endwith %}
+
+        <h5>Friday</h5>
+        {% with found_friday_showing=False %}
+        {% for showing in movie.showings.all %}
+            {% if showing.day == 'Friday' %}
+                {% with found_friday_showing=True %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                    </div>
+                </div>
+                {% endwith %}
+            {% endif %}
+            {% if not found_friday_showing %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p>No Showings Available</p>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        {% endwith %}
+
+        <h5>Saturday</h5>
+        {% with found_saturday_showing=False %}
+        {% for showing in movie.showings.all %}
+            {% if showing.day == 'Saturday' %}
+                {% with found_saturday_showing=True %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                    </div>
+                </div>
+                {% endwith %}
+            {% endif %}
+            {% if not found_saturday_showing %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p>No Showings Available</p>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        {% endwith %}
+
+        <h5>Sunday</h5>
+        {% with found_sunday_showing=False %}
+        {% for showing in movie.showings.all %}
+            {% if showing.day == 'Sunday' %}
+                {% with found_sunday_showing=True %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                    </div>
+                </div>
+                {% endwith %}
+            {% endif %}
+            {% if not found_sunday_showing %}
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p>No Showings Available</p>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+        {% endwith %}
     </div>
 </div>
 {% endblock content %}
