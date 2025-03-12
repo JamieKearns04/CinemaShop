@@ -7,3 +7,26 @@
     border-bottom-right-radius: 2rem;
     color: black;
 }
+
+.day{
+    background-color: rgb(76, 75, 75);
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    padding: 0.5rem;
+    margin-right: 0.5rem;
+    margin-top: 1rem;
+}
+
+.showtime{
+    background-color: rgb(159, 156, 156);
+    margin-left: 0.75rem;
+    margin-right: 1.25rem;
+    border-radius: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.1rem;
+}
+
+.showtime a {
+    text-decoration: none;
+    color:black
+}
