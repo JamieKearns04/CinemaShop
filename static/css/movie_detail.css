@@ -30,3 +30,14 @@
     text-decoration: none;
     color:black
 }
+
+@media(max-width: 800px) {
+    .movieDetailContainer {
+        margin: 1rem;
+    }
+    .movie_detail_container {
+        border-top-left-radius: 2rem;
+        border-bottom-left-radius: 2rem;
+    }
+
+}
