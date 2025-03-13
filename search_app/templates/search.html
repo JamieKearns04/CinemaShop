@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block metadescription %}
+    We have new movies
+{% endblock %}
+{% block title %}
+    Search - Movies
+{% endblock %}
+{% block content %}
+    <div>
+        <p class="text-center my_search_text">You have searched for: <b>"{{ query }}"</b></p>
+    </div>
+    <div class="container">
+        <div class="row mx-auto">
+            {% for movie in object_list %}
+                <div class="my_bottom_margin col-9 col-sm-12 col-md-4 col-lg-4">
+                    <div class="card text-center" style="min-width: 18rem;">
+                        {% if movie.cover %}
+                            <a href="{{ movie.get_absolute_url }}">
+                                <img class="card-img-top my_image" src="{{ movie.cover.url }}" alt="{{ movie.title }}">
+                            </a>
+                        {% endif %}
+                        <div class="card-body">
+                            <h4>{{ movie.title }}</h4>
+                            <p>{{ movie.description }}</p>
+                            <p>€{{ movie.adult_price }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="row mx-auto">
+                    <p class="text-center my_search_text">0 results found for "{{ query }}".</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
