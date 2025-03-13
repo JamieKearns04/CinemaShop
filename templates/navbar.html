@@ -46,6 +46,13 @@
                     <svg class="hamburger-button" xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#e8eaed"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg>
                 </a>
             </li>
+            <li>
+                <form class="d-flex" action="{% url 'search_app:searchResult' %}" method="get">
+                    <input name="q" class="from-control me-2 mt-2 mb-2" type="search" placeholder="Search" aria-label="Search">
+                    <button class="btn btn-outline-success  me-2 mt-2 mb-2"  type="submit">Search</button>
+                </form>
+            </li>
+    
         
     </ul>
 </nav>
