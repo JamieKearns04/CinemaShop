@@ -44,7 +44,7 @@ nav li:first-child{
     background-color: rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(5px);
     box-shadow: -10px 0 10px rgba(0, 0, 0, 0.068);
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
@@ -67,6 +67,10 @@ nav li:first-child{
 }
 
 @media(max-width: 800px){
+    .sidebar{
+        display: flex;
+    }
+
     .hideOnMobile{
         display: none;
     }
