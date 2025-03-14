@@ -4,7 +4,8 @@
 
 <p class="page_route">
     <a href="{%url 'home' %}">Home</a> /
-    <a href="{% url 'movie_list' %}">All Movies</a>
+    <a href="{% url 'movie_list' %}">All Movies</a> /
+    <a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a>
 </p>
 
 <div class="movieDetailContainer row">

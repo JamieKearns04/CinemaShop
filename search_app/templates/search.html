@@ -13,18 +13,20 @@
     <div class="container">
         <div class="row mx-auto">
             {% for movie in object_list %}
-                <div class="my_bottom_margin col-9 col-sm-12 col-md-4 col-lg-4">
-                    <div class="card text-center" style="min-width: 18rem;">
-                        {% if movie.cover %}
-                            <a href="{{ movie.get_absolute_url }}">
-                                <img class="card-img-top my_image" src="{{ movie.cover.url }}" alt="{{ movie.title }}">
-                            </a>
-                        {% endif %}
-                        <div class="card-body">
-                            <h4>{{ movie.title }}</h4>
-                            <p>{{ movie.description }}</p>
-                            <p>€{{ movie.adult_price }}</p>
+                <div class="movieContainer col-sm-12 col-md-6 col-lg-4 pb-4">
+                    {% if movie.cover %}
+                    <div id="img_container" class="row">
+                        <div id="cover" class="col-12 mx-auto d-flex justify-content-center">
+                            <img src="{{ movie.cover.url }}" alt="{{ movie.title }}">
                         </div>
+                    </div>
+                    {% endif %}
+        
+                    <div class="movieEntry col mx-auto d-flex justify-content-center">
+                        <h5><a class="movieTtitle" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h5>
+                    </div>
+                    <div class="publisher col mx-auto d-flex justify-content-center">
+                        <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
                     </div>
                 </div>
             {% empty %}
