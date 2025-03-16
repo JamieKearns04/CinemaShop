@@ -40,15 +40,17 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # local
     'pages',
     'accounts',
     'movies',
     'booking',
-    #3rd party
+    'search_app',
+    
+    # 3rd party
     'crispy_forms',
     'crispy_bootstrap5',
     'imagekit',
-    'search_app',
 ]
 
 MIDDLEWARE = [

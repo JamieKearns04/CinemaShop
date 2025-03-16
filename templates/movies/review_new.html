@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags%}
+{% block content %}
+<div class="">
+    <h2>{{ movie.title }}</h2>
+    <p>{{ movie.publisher }}</p>
+</div>
+<h1>New Review</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button class="btn btn-success ml-2" type="submit">Save</button>
+</form>
+{% endblock content %}
