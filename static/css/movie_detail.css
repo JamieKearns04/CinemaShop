@@ -35,6 +35,24 @@
     justify-content: center;
 }
 
+.reviewsContainer {
+    margin: 1rem;
+}
+
+.reviewTitle {
+    background-color: rgb(76, 75, 75);
+    border-top-right-radius: 0.5rem;
+    border-top-left-radius: 0.5rem;
+    padding: 0.5rem;
+}
+
+.reviewsContent {
+    background-color: rgb(159, 156, 156);
+    border-bottom-right-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    padding: 0.5rem;
+}
+
 @media(max-width: 800px) {
     .movieDetailContainer {
         margin: 1rem;

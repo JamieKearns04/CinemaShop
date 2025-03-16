@@ -1,6 +1,7 @@
 from django.shortcuts import redirect, render, get_object_or_404
 from django.views.generic import ListView, DetailView
-from .models import Movie, Showing
+from .models import Movie, Showing, Review
+from .forms import ReviewForm
 from django.db.models import Q
 from django.shortcuts import redirect, render, get_object_or_404
 
@@ -26,3 +27,32 @@ class ShowingDetailView(DetailView):
     model = Showing
     template_name = 'movies/movie_showing.html'
     context_object_name = 'showing'
+
+
+def add_review(request, pk):
+    movie = get_object_or_404(Movie, pk=pk)
+
+    if request.method == "POST":
+        form = ReviewForm(request.POST)
+
+        if form.is_valid():
+            author = request.user
+            review = form.cleaned_data['review']
+            reviewObject = Review(
+                movie=movie, 
+                review=review,
+                author=author)
+
+            reviewObject.save()
+
+            return redirect('movie_list')
+
+    else:
+        form = ReviewForm()
+
+        context = {
+            "movie": movie,
+            "form": form
+        }
+
+    return render(request, 'movies/review_new.html', context)
