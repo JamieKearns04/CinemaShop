@@ -1,10 +1,14 @@
 from django.test import TestCase
 from django.urls import reverse
-from .models import Movie, Showing
+from django.contrib.auth import get_user_model
+from .models import Movie, Showing, Review
+from booking.models import CinemaRoom
+from accounts.models import Profile
 
 # Create your tests here.
-class MovieeModelTest(TestCase):
+class MovieModelTest(TestCase):
     def setUp(self):
+        self.cinema_room = CinemaRoom.objects.create(name="Room 1", capacity=100)
         self.movie = Movie.objects.create(
             title = 'Harry Potter and the Half Blood Prince',
             description = 'Test Description',
@@ -17,7 +21,7 @@ class MovieeModelTest(TestCase):
         self.showing = Showing.objects.create(
             time_string = '12:00',
             time = '2025-05-01 15:00:00',
-            screen_no = '2',
+            cinema_room = self.cinema_room,
             movie = self.movie,
         )
 
@@ -39,6 +43,7 @@ class MovieeModelTest(TestCase):
 
 class ShowingModelTest(TestCase):
     def setUp(self):
+        self.cinema_room = CinemaRoom.objects.create(name="Room 1", capacity=100)
         self.movie = Movie.objects.create(
             title = 'Harry Potter and the Half Blood Prince',
             description = 'Test Description',
@@ -51,22 +56,57 @@ class ShowingModelTest(TestCase):
         self.showing = Showing.objects.create(
             time_string = '12:00',
             time = '2025-05-01 15:00:00',
-            screen_no = '2',
-            movie = self.movie,
+            cinema_room = self.cinema_room,
+            movie = self.movie
         )
 
     def test_showing_creation(self):
         self.assertEqual(self.showing.time_string, '12:00')
         self.assertEqual(self.showing.time, '2025-05-01 15:00:00')
-        self.assertEqual(self.showing.screen_no, '2')
 
 
     def test_showing_str_method(self):
         self.assertEqual(str(self.showing), '12:00')
 
 
+class ReviewsModelTest(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username = 'unitestuser',
+            email = 'unitestuser@gmail.com',
+            password = 'unitestpassword',
+            age = 25,
+            date_of_birth = '2000-01-01'
+        )
+        self.profile = Profile.objects.create(user=self.user, email=self.user.email)
+        self.movie = Movie.objects.create(
+            title = 'Harry Potter and the Half Blood Prince',
+            description = 'Test Description',
+            publisher = 'Warner Bros',
+            adult_price = 15.00,
+            child_price = 10.00,
+            available = True,
+        )
+        self.review = Review.objects.create(
+            movie = self.movie,
+            title = "Test Review",
+            review = "This is a test review",
+            author = self.user
+        )
+        
+    def test_review_creation(self):
+        self.assertEqual(self.review.title, 'Test Review')
+        self.assertEqual(self.review.review, 'This is a test review')
+
+
+    def test_showing_str_method(self):
+        self.assertEqual(str(self.review), 'Test Review')
+    
+
+
 class MoviesViewsTest(TestCase):
     def setUp(self):
+        self.cinema_room = CinemaRoom.objects.create(name="Room 1", capacity=100)
         self.movie = Movie.objects.create(
             title = 'Test Movie',
             description = 'Test Description',
@@ -79,7 +119,7 @@ class MoviesViewsTest(TestCase):
         self.showing = Showing.objects.create(
             time_string = '12:00',
             time = '2025-05-01 15:00:00',
-            screen_no = '2',
+            cinema_room = self.cinema_room,
             movie = self.movie,
         )
 
@@ -103,8 +143,57 @@ class MoviesViewsTest(TestCase):
         self.assertTemplateUsed(response, 'movies/movie_showing.html')
 
 
+class AddReviewViewTestCase(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username = 'unitestuser',
+            email = 'unitestuser@gmail.com',
+            password = 'unitestpassword',
+            age = 25,
+            date_of_birth = '2000-01-01'
+        )
+        self.profile = Profile.objects.create(user=self.user, email=self.user.email)
+        self.movie = Movie.objects.create(
+            title = 'Harry Potter and the Half Blood Prince',
+            description = 'Test Description',
+            publisher = 'Warner Bros',
+            adult_price = 15.00,
+            child_price = 10.00,
+            available = True,
+        )
+        # Gets the reverse of 'add_review'
+        self.url = reverse('add_review', kwargs={'pk': self.movie.pk})
+
+    def test_get_request(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'movies/review_new.html')
+        self.assertContains(response, '<form')
+
+    def test_post_request_valid_data(self):
+        # Test the POST request with valid form data and check if the review is created
+        
+        self.client.login(username='unitestuser', password='unitestpassword')  # Log the user in
+        
+        review_data = {'title': 'Great Movie', 'review': 'I really enjoyed it!'}
+        response = self.client.post(self.url, data=review_data)
+        
+        # Ensure the review was saved to the database
+        self.assertEqual(Review.objects.count(), 1)
+        review = Review.objects.first()
+        self.assertEqual(review.title, 'Great Movie')
+        self.assertEqual(review.review, 'I really enjoyed it!')
+        self.assertEqual(review.author, self.user)
+        self.assertEqual(review.movie, self.movie)
+        
+        # Check for the redirect after successful form submission
+        self.assertRedirects(response, reverse('movie_list'))
+
+
+
 class ConsolesUrlsTestCase(TestCase):
     def setUp(self):
+        self.cinema_room = CinemaRoom.objects.create(name="Room 1", capacity=100)
         self.movie = Movie.objects.create(
             title = 'Test Movie',
             description = 'Test Description',
@@ -117,7 +206,7 @@ class ConsolesUrlsTestCase(TestCase):
         self.showing = Showing.objects.create(
             time_string = '12:00',
             time = '2025-05-01 15:00:00',
-            screen_no = '2',
+            cinema_room = self.cinema_room,
             movie = self.movie,
         )
 

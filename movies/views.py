@@ -4,7 +4,7 @@ from .models import Movie, Showing, Review
 from .forms import ReviewForm
 from django.db.models import Q
 from django.shortcuts import redirect, render, get_object_or_404
-
+from django.contrib.auth.decorators import login_required
 
 class MovieListView(ListView):
     model = Movie
@@ -29,6 +29,7 @@ class ShowingDetailView(DetailView):
     context_object_name = 'showing'
 
 
+@login_required
 def add_review(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
 
@@ -37,10 +38,13 @@ def add_review(request, pk):
 
         if form.is_valid():
             author = request.user
-            review = form.cleaned_data['review']
+            title = form.cleaned_data['title']
+            review_text = form.cleaned_data['review']
+
             reviewObject = Review(
                 movie=movie, 
-                review=review,
+                title=title,
+                review=review_text,
                 author=author)
 
             reviewObject.save()
@@ -50,9 +54,9 @@ def add_review(request, pk):
     else:
         form = ReviewForm()
 
-        context = {
-            "movie": movie,
-            "form": form
-        }
+    context = {
+        "movie": movie,
+        "form": form
+    }
 
     return render(request, 'movies/review_new.html', context)
