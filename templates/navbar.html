@@ -12,7 +12,6 @@
         {% if user.is_authenticated %}
             {% if user.profile %}
                 <li><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
-                <li><a href="{% url 'password_change' %}">Change Password</a></li>
                 <form action="{% url 'accounts:logout' %}" method="post">
                     {% csrf_token %}
                     <button type="submit">Logout</button>
@@ -39,7 +38,6 @@
         {% if user.is_authenticated %}
             {% if user.profile %}
                 <li class="hideOnMobile"><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
-                <li class="hideOnMobile"><a href="{% url 'password_change' %}">Change Password</a></li>
                 <form action="{% url 'accounts:logout' %}" method="post">
                     {% csrf_token %}
                     <button type="submit">Logout</button>
