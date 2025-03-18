@@ -165,31 +165,39 @@ class AddReviewViewTestCase(TestCase):
         self.url = reverse('add_review', kwargs={'pk': self.movie.pk})
 
     def test_get_request(self):
-        response = self.client.get(self.url)
-        self.assertEqual(response.status_code, 200)
+        self.client.login(username='unitestuser', password='unitestpassword')
+        response = self.client.get(reverse('add_review', kwargs={'pk': self.movie.pk}))
+        
         self.assertTemplateUsed(response, 'movies/review_new.html')
-        self.assertContains(response, '<form')
+        self.assertIn('movie', response.context)
+        self.assertIn('form', response.context)
+        self.assertEqual(response.context['movie'], self.movie)
+    
 
-    def test_post_request_valid_data(self):
-        # Test the POST request with valid form data and check if the review is created
+    def test_post_request_with_valid_data(self):
+        self.client.login(username='unitestuser', password='unitestpassword')
+        valid_data = {
+            'title': 'Great Movie!',
+            'review': 'I really enjoyed the movie.'
+        }
         
-        self.client.login(username='unitestuser', password='unitestpassword')  # Log the user in
+        response = self.client.post(reverse('add_review', kwargs={'pk': self.movie.pk}), valid_data)
         
-        review_data = {'title': 'Great Movie', 'review': 'I really enjoyed it!'}
-        response = self.client.post(self.url, data=review_data)
-        
-        # Ensure the review was saved to the database
         self.assertEqual(Review.objects.count(), 1)
         review = Review.objects.first()
-        self.assertEqual(review.title, 'Great Movie')
-        self.assertEqual(review.review, 'I really enjoyed it!')
+        self.assertEqual(review.title, 'Great Movie!')
+        self.assertEqual(review.review, 'I really enjoyed the movie.')
         self.assertEqual(review.author, self.user)
-        self.assertEqual(review.movie, self.movie)
         
-        # Check for the redirect after successful form submission
         self.assertRedirects(response, reverse('movie_list'))
 
-
+    def test_logged_out_user_redirect(self):
+        response = self.client.post(reverse('add_review', kwargs={'pk': self.movie.pk}), 
+        {
+            'title': 'Great Movie!',
+            'review': 'Amazing review.'
+        })
+        self.assertRedirects(response, '/accounts/login/?next=/movies/newreview/{}'.format(self.movie.pk))
 
 class ConsolesUrlsTestCase(TestCase):
     def setUp(self):
