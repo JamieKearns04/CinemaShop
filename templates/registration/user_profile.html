@@ -2,11 +2,6 @@
 {% block title %}User Profile{% endblock title %}
 {% block content %}
 
-<p class="page_route">
-    <a href="{%url 'home' %}">Home</a> /
-    <a href="{% url 'accounts:show_profile' user.profile.pk %}">Profile</a>
-</p>
-
 <div class="profile-container">
     <div id="welcome_user" class="row w-100">
         <div class="col">
@@ -42,7 +37,7 @@
                 </p>
             </div>
         </div>
-        <div id="edit_profile_btn" class="row">
+        <div id="profile_btn">
             <div class="col-8 mx-auto">
                 <a class="w-100 btn bg-success" href="{% url 'accounts:edit_profile' user.profile.pk %}">Edit Profile</a>
             </div>
