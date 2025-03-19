@@ -40,12 +40,15 @@ def add_review(request, pk):
             author = request.user
             title = form.cleaned_data['title']
             review_text = form.cleaned_data['review']
+            rating = form.cleaned_data['rating']
 
             reviewObject = Review(
                 movie=movie, 
                 title=title,
                 review=review_text,
-                author=author)
+                rating=rating,
+                author=author
+            )
 
             reviewObject.save()
 

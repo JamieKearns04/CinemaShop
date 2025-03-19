@@ -69,8 +69,11 @@ class Review(models.Model):
         on_delete=models.CASCADE
     )
 
-    title = models.CharField(max_length=50)
-    review = models.TextField(blank=False)
+    title = models.CharField(max_length=50, blank=True)
+    review = models.TextField(max_length=200, blank=True)
+    rating = models.FloatField()
+    created_date = models.DateField(auto_now_add=True)
+
 
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL, 
@@ -78,7 +81,7 @@ class Review(models.Model):
     )
 
     def __str__(self):
-        return self.title
+        return self.review
 
     def get_absolute_url(self):
         return reverse('movie_detail', args=[str(self.id)])

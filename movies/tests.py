@@ -99,7 +99,7 @@ class ReviewsModelTest(TestCase):
         self.assertEqual(self.review.review, 'This is a test review')
 
 
-    def test_showing_str_method(self):
+    def test_review_str_method(self):
         self.assertEqual(str(self.review), 'Test Review')
     
 
