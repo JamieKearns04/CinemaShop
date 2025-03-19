@@ -63,3 +63,12 @@
     }
 
 }
+
+.star {
+    color: #ffb503;
+    display: inline-block;
+    font-size: 1.5rem;
+    font-family: FontAwesome;
+    content: "\f005"; /*Star*/
+    margin: 0;
+}

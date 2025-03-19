@@ -1,14 +1,139 @@
 {% extends 'base.html' %}
 {% load crispy_forms_tags%}
 {% block content %}
-<div class="">
-    <h2>{{ movie.title }}</h2>
-    <p>{{ movie.publisher }}</p>
+
+<p class="page_route">
+    <a href="{%url 'home' %}">Home</a> /
+    <a href="{% url 'movie_list' %}">All Movies</a> /
+    <a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a> /
+    <a href="#">New Review</a>
+</p>
+
+<div class="movieDetailContainer row">
+    <div class="movie_detail_container col-lg-7 col-md-6">
+        <div class="row mx-auto d-flex justify-content-center">
+            <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
+                {% if movie.image %}
+                <div id="img_container" class="row">
+                    <div id="cover" class="col-12 mx-auto d-flex justify-content-center">
+                        <img src="{{ movie.cover.url }}" alt="{{ movie.title }}">
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="row mx-auto d-flex justify-content-center">
+            <div class="col-4">
+                <p><a href="#"><strong>Reviews</strong></a></p>
+            </div>
+            <div class="col-4">
+                <p><a href="{% url 'add_review' movie.pk %}"><strong>Leave A Review</strong></a></p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12" id="movie_title_detail">
+                <h3 class="movieTitle">{{ movie.title }}</h3>
+
+                <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
+                <p><strong>Description: </strong>{{ movie.description }}</p>
+
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><strong>Adult Price: </strong>€{{ movie.adult_price }}</p>
+                        <p><strong>Child Price: </strong>€{{ movie.child_price }}</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="new_reviews col-lg-5 col-md-6">
+        
+
+        <form id="review-form" action="" method="post">
+            {% csrf_token %}
+            <h1 id="reviewTitle">New Review</h1>
+            <h5>Write Your Review</h5>
+            <br>
+            <div>
+                <label>How do you rate this movie?</label>
+                <br>
+                <div class="rate">
+                    <input type="radio" name="rating" id="rating10" value="5" required><label for="rating10" title="5 Stars"></label>
+                    <input type="radio" name="rating" id="rating9" value="4.5" required><label for="rating9" title="4.5 Stars" class="half"></label>
+                    <input type="radio" name="rating" id="rating8" value="4" required><label for="rating8" title="4 Stars"></label>
+                    <input type="radio" name="rating" id="rating7" value="3.5" required><label for="rating7" title="3.5 Stars" class="half"></label>
+                    <input type="radio" name="rating" id="rating6" value="3" required><label for="rating6" title="3 Stars"></label>
+                    <input type="radio" name="rating" id="rating5" value="2.5" required><label for="rating5" title="2.5 Stars" class="half"></label>
+                    <input type="radio" name="rating" id="rating4" value="2" required><label for="rating4" title="2 Stars"></label>
+                    <input type="radio" name="rating" id="rating3" value="1.5" required><label for="rating3" title="1.5 Stars" class="half"></label>
+                    <input type="radio" name="rating" id="rating2" value="1" required><label for="rating2" title="1 Stars"></label>
+                    <input type="radio" name="rating" id="rating1" value="0.5" required><label for="rating1" title="0.5 Stars" class="half"></label>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        Review Title:
+                    </div>
+                    <div class="col-12">
+                        <input type="text" class="form-control" name="title">
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-12">
+                        Review:
+                    </div>
+                    <div class="col-12">
+                        <textarea name="review" rows="4" class="form-control"></textarea>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-8 mx-auto">
+                        <input type="submit" class="w-100 btn btn-primary" value="Submit Review">
+                    </div>
+                </div>
+                
+            </div>
+        </form>
+    </div>
 </div>
-<h1>New Review</h1>
-<form action="" method="post">
-    {% csrf_token %}
-    {{ form|crispy }}
-    <button class="btn btn-success ml-2" type="submit">Save</button>
-</form>
+<!--Reviews Section-->
+<div class="reviewsContainer row">
+    <div class="col-12">
+        <h5>Reviews</h5>
+    </div>
+    <div class="col">
+
+        {% for review in movie.reviews.all %}
+            
+            <div class="reviewTitle row">
+                <div class="col-12">
+                    {{ review.title }}
+                </div>
+            </div>
+            <div class="reviewsContent row">
+                <div class="col-12">
+                    {{ review.review }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 d-flex justify-content-end">
+                    &middot; {{ review.author }}
+                </div>
+            </div>
+                
+        {% empty %}
+            <div class="row">
+                <div class="col-6">
+                    <p>No reviews made yet</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+
 {% endblock content %}
