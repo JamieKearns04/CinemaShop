@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="manager_container">
+    <h1 id='manager_h1'>Manager Dashboard</h1>
+    
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card">
+                <h2>Create a New Movie</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ movie_form.as_p }}
+                    <button id="managerbtn" type="submit" name="create_movie" class="btn btn-success w-100">Add Movie</button>
+                </form>
+            </div>
+            <div class="card mt-4">
+                <h2>Existing Movies</h2>
+                <ul class="list-group">
+                    {% for movie in movies %}
+                        <li class="list-group-item">
+                            {{ movie.title }}
+                            <span class="badge bg-success rounded-pill">{{ movie.publisher }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="card">
+                <h2>Create a New Showing</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ showing_form.as_p }}
+                    <button id="managerbtn" type="submit" name="create_showing" class="btn btn-primary w-100">Add Showing</button>
+                </form>
+            </div>
+
+            <div class="card mt-4">
+                <h2>Existing Showings</h2>
+                <ul class="list-group">
+                    {% for showing in showings %}
+                        <li class="list-group-item">
+                            {{ showing.movie.title }} 
+                            <span class="badge bg-primary rounded-pill">{{ showing.day }} - {{ showing.time_string }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
