@@ -38,6 +38,9 @@
         {% if user.is_authenticated %}
             {% if user.profile %}
                 <li class="hideOnMobile"><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
+                {% if is_manager %}
+                <li><a href="{% url 'accounts:manager_dashboard' %}">Manager Dashboard</a></li>
+                {% endif %}
                 <form action="{% url 'accounts:logout' %}" method="post">
                     {% csrf_token %}
                     <button type="submit">Logout</button>
