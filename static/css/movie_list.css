@@ -18,15 +18,19 @@
 
 }
 
+#img_container {
+    margin: 0;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+#cover {
+    padding: 0rem;
+}
+
 .movieContainer:hover{
     .movieTtitle{
         text-decoration: none;
         color: red;
     }
 }
-
-.img_container {
-    margin: 0;
-    padding: 1rem;
-}
-

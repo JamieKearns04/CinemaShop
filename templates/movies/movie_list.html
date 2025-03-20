@@ -12,23 +12,22 @@
 
         <div class="movieContainer col-sm-12 col-md-6 col-lg-4 pb-4">
             {% if movie.cover %}
-            <div id="img_container" class="row">
-                <div id="cover" class="col-12 mx-auto d-flex justify-content-center">
-                    <img src="{{ movie.cover.url }}" alt="{{ movie.title }}">
+                <div id="img_container" class="row">
+                    <div id="cover" class="col mx-auto d-flex justify-content-center">
+                        <img src="{{ movie.cover.url }}" alt="{{ movie.title }}">
+                    </div>
                 </div>
-            </div>
             {% endif %}
 
             <div class="movieEntry col mx-auto d-flex justify-content-center">
                 <h5><a class="movieTtitle" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h5>
             </div>
+
             <div class="publisher col mx-auto d-flex justify-content-center">
                 <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
             </div>
         </div>
 
-       
-
-    {% endfor %}
+    {% endfor %} 
 </div>
 {% endblock content %}
