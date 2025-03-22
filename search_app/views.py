@@ -8,7 +8,7 @@ class SearchResultsListView(ListView):
     template_name = 'search.html'
 
     def get_queryset(self):
-        query = self.request.GET.get('q')  
+        query = self.request.GET.get('q','')  
         return Movie.objects.filter(Q(title__icontains=query) | Q(publisher__icontains=query) )
 
     def get_context_data(self, **kwargs):
