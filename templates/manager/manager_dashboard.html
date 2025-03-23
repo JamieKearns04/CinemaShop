@@ -20,8 +20,15 @@
                 <ul class="list-group">
                     {% for movie in movies %}
                         <li class="list-group-item">
-                            {{ movie.title }}
-                            <span class="badge bg-success rounded-pill">{{ movie.publisher }}</span>
+                            <span class="flex-grow-1">{{ movie.title }}</span>
+                            <div class="d-flex">
+                                <span class="badge bg-success rounded-pill">{{ movie.publisher }}</span>
+                                <form method="POST" class="d-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="movie_id" value="{{ movie.id }}">
+                                    <button type="submit" name="delete_movie" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
                         </li>
                     {% endfor %}
                 </ul>
@@ -42,8 +49,15 @@
                 <ul class="list-group">
                     {% for showing in showings %}
                         <li class="list-group-item">
-                            {{ showing.movie.title }} 
-                            <span class="badge bg-primary rounded-pill">{{ showing.day }} - {{ showing.time_string }}</span>
+                            <span class="flex-grow-1">{{ showing.movie.title }}</span>
+                            <div class="d-flex">
+                                <span class="badge bg-primary rounded-pill">{{ showing.day }} - {{ showing.time_string }}</span>
+                                <form method="POST" class="d-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="showing_id" value="{{ showing.id }}">
+                                    <button type="submit" name="delete_showing" class="btn btn-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
                         </li>
                     {% endfor %}
                 </ul>
