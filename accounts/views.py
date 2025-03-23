@@ -36,8 +36,14 @@ class ProfilePageView(DetailView):
     model = Profile
     template_name = 'registration/user_profile.html'
     
-class ManagerDashBoardView(TemplateView):
+class ManagerDashBoardView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
     template_name = 'manager/manager_dashboard.html'
+    
+    def test_func(self):
+        return self.request.user.groups.filter(name='Manager').exists()
+    
+    def handle_no_permission(self):
+        return redirect('/')
 
     def get(self, request, *args, **kwargs):
         movie_form = MovieForm()
