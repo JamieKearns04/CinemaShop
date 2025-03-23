@@ -68,6 +68,18 @@ class ManagerDashBoardView(LoginRequiredMixin, UserPassesTestMixin, TemplateView
         if 'create_showing' in request.POST and showing_form.is_valid():
             showing_form.save()
             return redirect('accounts:manager_dashboard')
+        
+        if 'delete_movie' in request.POST:
+            movie_id = request.POST.get('movie_id')
+            movie = get_object_or_404(Movie, id=movie_id)
+            movie.delete()
+            return redirect('accounts:manager_dashboard')
+
+        if 'delete_showing' in request.POST:
+            showing_id = request.POST.get('showing_id')
+            showing = get_object_or_404(Showing, id=showing_id)
+            showing.delete()
+            return redirect('accounts:manager_dashboard')
 
         movies = Movie.objects.all()
         showings = Showing.objects.all()
