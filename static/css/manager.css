@@ -43,12 +43,21 @@
 
 .list-group-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     font-size: 1rem;
+    width: 100%;
+    flex-shrink: 0;
 }
 
 .list-group-item .badge {
     font-size: 0.9rem;
     padding: 6px 12px;
+    margin-right: 10px;
+}
+
+.list-group-item .d-flex {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
 }

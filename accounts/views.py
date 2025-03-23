@@ -36,8 +36,14 @@ class ProfilePageView(DetailView):
     model = Profile
     template_name = 'registration/user_profile.html'
     
-class ManagerDashBoardView(TemplateView):
+class ManagerDashBoardView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
     template_name = 'manager/manager_dashboard.html'
+    
+    def test_func(self):
+        return self.request.user.groups.filter(name='Manager').exists()
+
+    def handle_no_permission(self):
+        return redirect('/')
 
     def get(self, request, *args, **kwargs):
         movie_form = MovieForm()
@@ -61,6 +67,18 @@ class ManagerDashBoardView(TemplateView):
 
         if 'create_showing' in request.POST and showing_form.is_valid():
             showing_form.save()
+            return redirect('accounts:manager_dashboard')
+        
+        if 'delete_movie' in request.POST:
+            movie_id = request.POST.get('movie_id')
+            movie = get_object_or_404(Movie, id=movie_id)
+            movie.delete()
+            return redirect('accounts:manager_dashboard')
+
+        if 'delete_showing' in request.POST:
+            showing_id = request.POST.get('showing_id')
+            showing = get_object_or_404(Showing, id=showing_id)
+            showing.delete()
             return redirect('accounts:manager_dashboard')
 
         movies = Movie.objects.all()
