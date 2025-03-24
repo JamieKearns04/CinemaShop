@@ -10,32 +10,81 @@
     <a href="#">Showing Confirmation</a>
 </p>
 
-<div class="row">
-
-    <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
-        {% if showing.movie.image %}
-        
-        {% endif %}
-
-        <div class="col-12" id="console_entry">
-            <h3>{{ showing.movie.title }}</h3>
-
-            <p><strong>Publisher: </strong>{{ showing.movie.publisher }}</p>
-            <p><strong>Description: </strong>{{ showing.movie.description|truncatechars:37 }}</p>
-
-            <div class="row pt-2">
-                <div class="col-6">
-                    <p><strong>Adult Price: </strong>€{{ showing.movie.adult_price }}</p>
-                    <p><strong>Child Price: </strong>€{{ showing.movie.child_price }}</p>
+<div class="movieDetailContainer row">
+    <div class="movie_detail_container col-lg-8 col-md-6">
+        <div class="row mx-auto d-flex justify-content-center">
+            <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
+                {% if showing.movie.image %}
+                <div id="img_container" class="row">
+                    <div id="cover" class="col-12 mx-auto d-flex justify-content-center">
+                        <img src="{{ showing.movie.cover.url }}" alt="{{ movie.title }}">
+                    </div>
                 </div>
+                {% endif %}
             </div>
         </div>
-        <p><strong>Showing: </strong>{{ showing.time_string }}</p>
-        <p><strong>{{ showing.screen_no }}</strong></p>
-        <a href="{% url 'seat_selection' showing.id %}">Book Now</a>
+        <div class="row">
+            <div class="col-12" id="movie_title_detail">
+                <h3 class="movieTitle">{{ showing.movie.title }}</h3>
+
+                <p><strong>Publisher: </strong>{{ showing.movie.publisher }}</p>
+                <p><strong>Description: </strong>{{ showing.movie.description }}</p>
+
+                <div class="row pt-2">
+                    <div class="col-6">
+                        <p><strong>Adult Price: </strong>€{{ showing.movie.adult_price }}</p>
+                        <p><strong>Child Price: </strong>€{{ showing.movie.child_price }}</p>
+                    </div>
+                </div>
+
+                <p><strong>Showing: </strong>{{ showing.time_string }}</p>
+                <p><strong>{{ showing.screen_no }}</strong></p>
+                <a href="{% url 'seat_selection' showing.id %}">Book Now</a>
+            </div>
+        </div>
     </div>
-
+    <!--Work in Progress-->
+    <div class="col-lg-4">
+        <div class="reviewsContainer row">
+            <div class="col-12">
+                <h5>Reviews</h5>
+            </div>
+            <div class="col">
     
+                {% for review in showing.movie.reviews.all %}
+    
+                <div class="reviewTitle row">
+                    <div class="col mx-auto">
+                        {{ review.rating }} <svg xmlns="http://www.w3.org/2000/svg" height="23px" viewBox="0 -960 960 960"
+                            width="23px" fill="#ffb503">
+                            <path
+                                d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z" />
+                        </svg>
+                    </div>
+                    <div class="col-11">
+                        {{ review.title }}
+                    </div>
+                </div>
+                <div class="reviewsContent row">
+                    <div class="col-12">
+                        {{ review.review }}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 d-flex justify-content-end">
+                        &middot; {{ review.author }}
+                    </div>
+                </div>
+    
+                {% empty %}
+                <div class="row">
+                    <div class="col-6">
+                        <p>No reviews made yet</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
 </div>
-
 {% endblock content %}

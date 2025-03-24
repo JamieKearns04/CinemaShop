@@ -2,9 +2,11 @@
     margin: 0;
     padding: 0;
 }
-body{
+#body{
     min-height: 100vh;
     color: white;
     background-color: #232528;
+    width: 100vw;
+    min-width: 100%;
 }
 
