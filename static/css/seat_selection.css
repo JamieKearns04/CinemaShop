@@ -12,7 +12,7 @@
   cursor: pointer;
 }
 .seat input[type="checkbox"] {
-  display: none; /* Hide the default checkbox */
+  display: none;
 }
 .seat input[type="checkbox"]:checked + label {
   background-color: #4CAF50;
