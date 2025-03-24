@@ -8,181 +8,187 @@
     <a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a>
 </p>
 
-<div class="movieDetailContainer row">
-    <div class="movie_detail_container col-lg-8 col-md-6">
-        <div class="row mx-auto d-flex justify-content-center">
-            <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
-                {% if movie.image %}
+<div class="container">
+    <div class="movieDetailContainer row">
+        <div class="movie_detail_container col-lg-8 col-md-6">
+            <div class="row mx-auto d-flex justify-content-center">
+                <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
+                    {% if movie.image %}
                     <div id="img_container" class="row">
                         <div id="cover" class="col-12 mx-auto d-flex justify-content-center">
                             <img src="{{ movie.cover.url }}" alt="{{ movie.title }}">
                         </div>
                     </div>
-                {% endif %}
-            </div>
-        </div>
-        <div class="row mx-auto d-flex justify-content-center">
-            <div class="col-4">
-                <p><a href="#"><strong>Reviews</strong></a></p>
-            </div>
-            <div class="col-4">
-                <p><a href="{% url 'add_review' movie.pk %}"><strong>Leave A Review</strong></a></p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12" id="movie_title_detail">
-                <h3 class="movieTitle">{{ movie.title }}</h3>
-
-                <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
-                <p><strong>Description: </strong>{{ movie.description }}</p>
-
-                <div class="row pt-2">
-                    <div class="col-6">
-                        <p><strong>Adult Price: </strong>€{{ movie.adult_price }}</p>
-                        <p><strong>Child Price: </strong>€{{ movie.child_price }}</p>
-                    </div>
-
+                    {% endif %}
                 </div>
             </div>
-        </div>
-    </div>
-    <!--Showings filtered by the day they are on (using context processors)-->
-    <div class="showings col-lg-4 col-md-6">
-        <h5 class="available_showings">Available Showings</h5>
+            <div class="row mx-auto d-flex justify-content-center">
+                <div class="col-4">
+                    <p><a href="#"><strong>Reviews</strong></a></p>
+                </div>
+                <div class="col-4">
+                    <p><a href="{% url 'add_review' movie.pk %}"><strong>Leave A Review</strong></a></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12" id="movie_title_detail">
+                    <h3 class="movieTitle">{{ movie.title }}</h3>
 
-        <h5 class="day">Monday</h5>
-            {% for showing in monday_showings %} 
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                    <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
+                    <p><strong>Description: </strong>{{ movie.description }}</p>
+
+                    <div class="row pt-2">
+                        <div class="col-6">
+                            <p><strong>Adult Price: </strong>€{{ movie.adult_price }}</p>
+                            <p><strong>Child Price: </strong>€{{ movie.child_price }}</p>
+                        </div>
+
                     </div>
                 </div>
+            </div>
+        </div>
+        <!--Showings filtered by the day they are on (using context processors)-->
+        <div class="showings col-lg-4 col-md-6">
+            <h5 class="available_showings">Available Showings</h5>
+
+            <h5 class="day">Monday</h5>
+            {% for showing in monday_showings %}
+            <div class="showtime row">
+                <div class="col-6">
+                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                </div>
+            </div>
 
             {% empty %}
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p>No Showings Available</p>
-                    </div>
+            <div class="showtime row">
+                <div class="col-6">
+                    <p>No Showings Available</p>
                 </div>
-
-            {% endfor %}
-        
-        <h5 class="day">Tuesday</h5>
-            {% for showing in tuesday_showings %} 
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
-                    </div>
-                </div>
-
-            {% empty %}
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p>No Showings Available</p>
-                    </div>
-                </div>
+            </div>
 
             {% endfor %}
 
-        <h5 class="day">Wednesday</h5>
-            {% for showing in wednesday_showings %} 
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
-                    </div>
+            <h5 class="day">Tuesday</h5>
+            {% for showing in tuesday_showings %}
+            <div class="showtime row">
+                <div class="col-6">
+                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string
+                                }}</strong></a></p>
                 </div>
+            </div>
 
             {% empty %}
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p>No Showings Available</p>
-                    </div>
+            <div class="showtime row">
+                <div class="col-6">
+                    <p>No Showings Available</p>
                 </div>
-
-            {% endfor %}        
-
-        <h5 class="day">Thursday</h5>
-            {% for showing in thursday_showings %} 
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
-                    </div>
-                </div>
-
-            {% empty %}
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p>No Showings Available</p>
-                    </div>
-                </div>
+            </div>
 
             {% endfor %}
-        
-        <h5 class="day">Friday</h5>
+
+            <h5 class="day">Wednesday</h5>
+            {% for showing in wednesday_showings %}
+            <div class="showtime row">
+                <div class="col-6">
+                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="showtime row">
+                <div class="col-6">
+                    <p>No Showings Available</p>
+                </div>
+            </div>
+
+            {% endfor %}
+
+            <h5 class="day">Thursday</h5>
+            {% for showing in thursday_showings %}
+            <div class="showtime row">
+                <div class="col-6">
+                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="showtime row">
+                <div class="col-6">
+                    <p>No Showings Available</p>
+                </div>
+            </div>
+
+            {% endfor %}
+
+            <h5 class="day">Friday</h5>
             {% for showing in friday_showings %}
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
-                    </div>
+            <div class="showtime row">
+                <div class="col-6">
+                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
                 </div>
+            </div>
 
             {% empty %}
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p>No Showings Available</p>
-                    </div>
+            <div class="showtime row">
+                <div class="col-6">
+                    <p>No Showings Available</p>
                 </div>
+            </div>
 
             {% endfor %}
 
-        <h5 class="day">Saturday</h5>
-            {% for showing in saturday_showings %} 
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
-                    </div>
+            <h5 class="day">Saturday</h5>
+            {% for showing in saturday_showings %}
+            <div class="showtime row">
+                <div class="col-6">
+                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
                 </div>
+            </div>
 
             {% empty %}
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p>No Showings Available</p>
-                    </div>
+            <div class="showtime row">
+                <div class="col-6">
+                    <p>No Showings Available</p>
                 </div>
+            </div>
 
             {% endfor %}
 
-        <h5 class="day">Sunday</h5>
-            {% for showing in sunday_showings %} 
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
-                    </div>
+            <h5 class="day">Sunday</h5>
+            {% for showing in sunday_showings %}
+            <div class="showtime row">
+                <div class="col-6">
+                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
                 </div>
+            </div>
 
             {% empty %}
-                <div class="showtime row">
-                    <div class="col-6">
-                        <p>No Showings Available</p>
-                    </div>
+            <div class="showtime row">
+                <div class="col-6">
+                    <p>No Showings Available</p>
                 </div>
+            </div>
 
             {% endfor %}
-        
+
+        </div>
     </div>
-</div>
-<!--Reviews Section-->
-<div class="reviewsContainer row">
-    <div class="col-12">
-        <h5>Reviews</h5>
-    </div>
-    <div class="col">
+    <!--Reviews Section-->
+    <div class="reviewsContainer row">
+        <div class="col-12">
+            <h5>Reviews</h5>
+        </div>
+        <div class="col">
 
-        {% for review in movie.reviews.all %}
-            
+            {% for review in movie.reviews.all %}
+
             <div class="reviewTitle row">
                 <div class="col mx-auto">
-                    {{ review.rating }} <svg xmlns="http://www.w3.org/2000/svg" height="23px" viewBox="0 -960 960 960" width="23px" fill="#ffb503"><path d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z"/></svg>
+                    {{ review.rating }} <svg xmlns="http://www.w3.org/2000/svg" height="23px" viewBox="0 -960 960 960"
+                        width="23px" fill="#ffb503">
+                        <path
+                            d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z" />
+                    </svg>
                 </div>
                 <div class="col-11">
                     {{ review.title }}
@@ -198,14 +204,15 @@
                     &middot; {{ review.author }}
                 </div>
             </div>
-                
-        {% empty %}
+
+            {% empty %}
             <div class="row">
                 <div class="col-6">
                     <p>No reviews made yet</p>
                 </div>
             </div>
-        {% endfor %}
+            {% endfor %}
+        </div>
     </div>
 </div>
 {% endblock content %}
