@@ -1,4 +1,5 @@
-from movies.models import Showing
+from movies.models import Showing, Review
+from django.db.models import Avg
 
 # Gathers the showings for a particular movie on a given day.
 def get_monday_showings(request):
@@ -35,3 +36,14 @@ def get_sunday_showings(request):
     movie_id = request.resolver_match.kwargs.get('pk')
     showings = Showing.objects.filter(day="Sunday", movie_id=movie_id)
     return {'sunday_showings':showings}
+
+
+def average_review_rating(request):
+    movie_id = request.resolver_match.kwargs.get('pk')
+    reviews = Review.objects.filter(movie_id=movie_id)
+    average_rating = reviews.aggregate(Avg('rating'))['rating__avg']
+
+    if average_rating is None:
+        average_rating = 0.0
+
+    return {'average_rating': average_rating}

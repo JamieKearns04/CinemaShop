@@ -2,34 +2,38 @@
 {% block title %}Movies{% endblock title %}
 {% block content %}
 
-<p class="page_route">
-    <a href="{%url 'home' %}">Home</a> /
-    <a href="{% url 'movie_list' %}">All Movies</a>
-</p>
+    <p class="page_route">
+        <a href="{%url 'home' %}">Home</a> /
+        <a href="{% url 'movie_list' %}">All Movies</a>
+    </p>
 
-<div class="container">
     <div class="row">
         {% for movie in object_list %}
 
-        <div class="movieContainer col-sm-12 col-md-6 col-lg-4 pb-4">
-            {% if movie.cover %}
-            <div id="img_container" class="row">
-                <div id="cover" class="col mx-auto d-flex justify-content-center">
-                    <img src="{{ movie.cover.url }}" alt="{{ movie.title }}" style="max-width: 100%; height: auto;">
+            <div class="movieContainer col-sm-12 col-md-6 col-lg-4 pb-4">
+                {% if movie.cover %}
+                    <div class="button-wrapper">
+                        <div id="img_container" class="row">
+                            <div id="cover" class="col mx-auto d-flex justify-content-center">
+                                <img class="movie_image" src="{{ movie.cover.url }}" alt="{{ movie.title }}" style="max-width: 100%; height: auto;">
+                            </div>
+                        </div>
+                        <span class="button-badge">
+                            <strong>{{ average_rating }}</strong> <svg xmlns="http://www.w3.org/2000/svg" height="23px" viewBox="0 -960 960 960" width="23px" fill="#ffb503"><path d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z" /></svg>
+                        </span>
+                    </div>
+                {% endif %}
+
+                <div class="movieEntry mx-auto d-flex justify-content-center">
+                    <h5><a class="movieTtitle" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h5>
+                </div>
+
+                <div class="publisher mx-auto d-flex justify-content-center">
+                    <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
                 </div>
             </div>
-            {% endif %}
-
-            <div class="movieEntry mx-auto d-flex justify-content-center">
-                <h5><a class="movieTtitle" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h5>
-            </div>
-
-            <div class="publisher mx-auto d-flex justify-content-center">
-                <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
-            </div>
-        </div>
 
         {% endfor %}
     </div>
-</div>
+
 {% endblock content %}
