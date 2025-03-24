@@ -7,31 +7,45 @@
     Search - Movies
 {% endblock %}
 {% block content %}
-    <div>
-        <p class="text-center my_search_text">You have searched for: <b>"{{ query }}"</b></p>
+    <div class="container mt-4">
+        <form method="get" class="row g-3 mb-4">
+            <div class="col-md-3">
+                <input type="text" name="title" class="form-control" placeholder="Title" value="{{ request.GET.title }}">
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="publisher" class="form-control" placeholder="Publisher" value="{{ request.GET.publisher }}">
+            </div>
+            <div class="col-md-2">
+                <input type="number" step="1" name="min_price" class="form-control" placeholder="Min Price" value="{{ request.GET.min_price }}">
+            </div>
+            <div class="col-md-2">
+                <input type="number" step="1" name="max_price" class="form-control" placeholder="Max Price" value="{{ request.GET.max_price }}">
+            </div>
+            <div class="col-md-12 text-center">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+        <p class="text-center my_search_text">
+            You have searched for: <b>"{{ request.GET.q }} {{ request.GET.title }} {{ request.GET.publisher }} {{ request.GET.min_price }} {{ request.GET.max_price }}"</b>
+        </p>
     </div>
     <div class="container">
-        <div class="row mx-auto">
-            {% for movie in object_list %}
-                <div class="movieContainer col-sm-12 col-md-6 col-lg-4 pb-4">
-                    {% if movie.cover %}
-                    <div id="img_container" class="row">
-                        <div id="cover" class="col-12 mx-auto d-flex justify-content-center">
-                            <img src="{{ movie.cover.url }}" alt="{{ movie.title }}">
+        <div class="row">
+            {% for movie in movie_list %}
+                <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
+                    <div class="card h-100">
+                        {% if movie.cover %}
+                        <img src="{{ movie.cover.url }}" class="card-img-top" alt="{{ movie.title }}">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title"><a href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h5>
+                            <p class="card-text"><strong>Publisher: </strong>{{ movie.publisher }}</p>
                         </div>
-                    </div>
-                    {% endif %}
-        
-                    <div class="movieEntry col mx-auto d-flex justify-content-center">
-                        <h5><a class="movieTtitle" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h5>
-                    </div>
-                    <div class="publisher col mx-auto d-flex justify-content-center">
-                        <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
                     </div>
                 </div>
             {% empty %}
-                <div class="row mx-auto">
-                    <p class="text-center my_search_text">0 results found for "{{ query }}".</p>
+                <div class="col-12">
+                    <p class="text-center my_search_text">0 results found for "{{ request.GET.title }} {{ request.GET.publisher }} {{ request.GET.min_price }} {{ request.GET.max_price }}".</p>
                 </div>
             {% endfor %}
         </div>

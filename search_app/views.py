@@ -8,13 +8,36 @@ class SearchResultsListView(ListView):
     template_name = 'search.html'
 
     def get_queryset(self):
-        query = self.request.GET.get('q','')  
-        return Movie.objects.filter(Q(title__icontains=query) | Q(publisher__icontains=query) )
+        query = Q()
+        
+        search_query = self.request.GET.get('q', '')
+        title = self.request.GET.get('title', '')
+        publisher = self.request.GET.get('publisher', '')
+        min_price = self.request.GET.get('min_price', '')
+        max_price = self.request.GET.get('max_price', '')
+
+        if search_query:
+            query &= Q(title__icontains=search_query)
+
+        if title:
+            query &= Q(title__icontains=title)
+
+        if publisher:
+            query &= Q(publisher__icontains=publisher)
+
+        if min_price: 
+                query &= Q(adult_price__gte=min_price) | Q(child_price__gte=min_price)
+
+        if max_price: 
+                query &= Q(adult_price__lte=max_price) | Q(child_price__lte=max_price)
+
+        return Movie.objects.filter(query)
 
     def get_context_data(self, **kwargs):
-        context = super(SearchResultsListView, self).get_context_data(**kwargs)
-        context['query'] = self.request.GET.get('q') 
+        context = super().get_context_data(**kwargs)
+        context['query'] = self.request.GET.get('q', '')
+        context['title'] = self.request.GET.get('title', '')
+        context['publisher'] = self.request.GET.get('publisher', '')
+        context['min_price'] = self.request.GET.get('min_price', '')
+        context['max_price'] = self.request.GET.get('max_price', '')
         return context
-
-
-# Create your views here.
