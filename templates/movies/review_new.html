@@ -24,10 +24,7 @@
         </div>
         <div class="row mx-auto d-flex justify-content-center">
             <div class="col-4">
-                <p><a href="#"><strong>Reviews</strong></a></p>
-            </div>
-            <div class="col-4">
-                <p><a href="{% url 'add_review' movie.pk %}"><strong>Leave A Review</strong></a></p>
+                <p><a class="bookingButtons" href="{{ movie.get_absolute_url }}"><strong>Back To Booking</strong></a></p>
             </div>
         </div>
         <div class="row">

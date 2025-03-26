@@ -10,3 +10,13 @@
     min-width: 100%;
 }
 
+.page_route a{
+    text-decoration: none;
+    color: white;
+}
+
+.page_route a:hover{
+    text-decoration: underline;
+}
+
+

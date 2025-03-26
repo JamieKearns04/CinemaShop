@@ -2,6 +2,12 @@
 {% block title %}User Profile{% endblock title %}
 {% block content %}
 
+<p class="page_route">
+    <a href="{%url 'home' %}">Home</a> /
+    <a href="{% url 'accounts:show_profile' user.profile.pk %}">Profile</a>
+</p>
+
+
 <div class="profile-container">
     <div id="welcome_user" class="row w-100">
         <div class="col">

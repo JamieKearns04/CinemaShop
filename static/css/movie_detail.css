@@ -72,3 +72,28 @@
     content: "\f005"; /*Star*/
     margin: 0;
 }
+
+.bookingButtons {
+    text-decoration: none;
+    color: black;
+}
+
+.bookingButtons:hover{
+    text-decoration: underline;
+}
+
+.button-badge-detail {
+    position: absolute;
+    top: -0.5rem;
+    right: -1rem;
+    background-color: #8e518d;
+    color: black;
+    padding: 0.65rem;
+    border-radius: 2rem;
+    box-shadow: 0.5rem 0.5rem 0.5rem 0.15rem rgba(80, 24, 91, 0.373);
+    text-wrap: nowrap;
+}
+
+.movie_image_detail{
+    box-shadow: 0.5rem 0.5rem 0.5rem 0.15rem rgba(3, 3, 3, 0.323);
+}

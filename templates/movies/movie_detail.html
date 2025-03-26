@@ -13,21 +13,28 @@
         <div class="movie_detail_container col-lg-8 col-md-6">
             <div class="row mx-auto d-flex justify-content-center">
                 <div class="col-sm-12 col-md-6 col-lg-4 pb-4">
-                    {% if movie.image %}
-                    <div id="img_container" class="row">
-                        <div id="cover" class="col-12 mx-auto d-flex justify-content-center">
-                            <img src="{{ movie.cover.url }}" alt="{{ movie.title }}">
+                    {% if movie.cover %}
+                        <div class="button-wrapper">
+                            <div id="img_container" class="row">
+                                <div id="cover" class="col mx-auto d-flex justify-content-center">
+                                    <img class="movie_image_detail" src="{{ movie.cover.url }}" alt="{{ movie.title }}" style="max-width: 100%; height: auto;">
+                                </div>
+                            </div>
+                            {% if movie.average_rating != 0 %}
+                                <span class="button-badge-detail">
+                                    <strong>{{ movie.average_rating }}</strong> <svg xmlns="http://www.w3.org/2000/svg" height="23px" viewBox="0 -960 960 960" width="23px" fill="#ffb503"><path d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z" /></svg>
+                                </span>
+                            {% endif %}
                         </div>
-                    </div>
                     {% endif %}
                 </div>
             </div>
             <div class="row mx-auto d-flex justify-content-center">
                 <div class="col-4">
-                    <p><a href="#"><strong>Reviews</strong></a></p>
+                    <p><a class="bookingButtons" href="#reviewSection"><strong>Reviews</strong></a></p>
                 </div>
                 <div class="col-4">
-                    <p><a href="{% url 'add_review' movie.pk %}"><strong>Leave A Review</strong></a></p>
+                    <p><a class="bookingButtons" href="{% url 'add_review' movie.pk %}"><strong>Leave A Review</strong></a></p>
                 </div>
             </div>
             <div class="row">
@@ -174,7 +181,7 @@
         </div>
     </div>
     <!--Reviews Section-->
-    <div class="reviewsContainer row">
+    <div id="reviewSection" class="reviewsContainer row">
         <div class="col-12">
             <h5>Reviews</h5>
         </div>
