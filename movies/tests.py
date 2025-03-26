@@ -4,6 +4,16 @@ from django.contrib.auth import get_user_model
 from .models import Movie, Showing, Review
 from booking.models import CinemaRoom
 from accounts.models import Profile
+from .context_processors import (
+    get_monday_showings,
+    get_tuesday_showings,
+    get_wednesday_showings,
+    get_thursday_showings,
+    get_friday_showings,
+    get_saturday_showings,
+    get_sunday_showings,
+)
+from unittest.mock import MagicMock
 
 # Create your tests here.
 class MovieModelTest(TestCase):
@@ -91,6 +101,7 @@ class ReviewsModelTest(TestCase):
             movie = self.movie,
             title = "Test Review",
             review = "This is a test review",
+            rating = 4.5,
             author = self.user
         )
         
@@ -100,7 +111,7 @@ class ReviewsModelTest(TestCase):
 
 
     def test_review_str_method(self):
-        self.assertEqual(str(self.review), 'Test Review')
+        self.assertEqual(str(self.review), 'This is a test review')
     
 
 
@@ -178,7 +189,8 @@ class AddReviewViewTestCase(TestCase):
         self.client.login(username='unitestuser', password='unitestpassword')
         valid_data = {
             'title': 'Great Movie!',
-            'review': 'I really enjoyed the movie.'
+            'review': 'I really enjoyed the movie.',
+            'rating': 4.5
         }
         
         response = self.client.post(reverse('add_review', kwargs={'pk': self.movie.pk}), valid_data)
@@ -187,6 +199,7 @@ class AddReviewViewTestCase(TestCase):
         review = Review.objects.first()
         self.assertEqual(review.title, 'Great Movie!')
         self.assertEqual(review.review, 'I really enjoyed the movie.')
+        self.assertEqual(review.rating, 4.5)
         self.assertEqual(review.author, self.user)
         
         self.assertRedirects(response, reverse('movie_list'))
@@ -195,7 +208,8 @@ class AddReviewViewTestCase(TestCase):
         response = self.client.post(reverse('add_review', kwargs={'pk': self.movie.pk}), 
         {
             'title': 'Great Movie!',
-            'review': 'Amazing review.'
+            'review': 'Amazing review.',
+            'rating': 5
         })
         self.assertRedirects(response, '/accounts/login/?next=/movies/newreview/{}'.format(self.movie.pk))
 
@@ -232,3 +246,99 @@ class ConsolesUrlsTestCase(TestCase):
         url = reverse('movie_showing', args=[self.movie.id, self.showing.id])
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
+
+
+# Context Proccessors Tests
+class ContextProccessorsTestCase(TestCase):
+    def setUp(self):
+        self.cinema_room = CinemaRoom.objects.create(name="Room 1", capacity=100)
+        self.movie = Movie.objects.create(
+            title = 'Harry Potter and the Order of The Phoenix',
+            description = 'He who must not be named has returned',
+            publisher = 'Warner Bros',
+            adult_price = 15.00,
+            child_price = 10.00,
+            available = True,
+        )
+
+        # Creating showing objects for each day
+        self.showing_monday = Showing.objects.create(
+            movie=self.movie, day = "Monday", time_string = "10:00", time = "2025-03-24 10:00:00", cinema_room = self.cinema_room
+        )
+        self.showing_tuesday = Showing.objects.create(
+            movie=self.movie, day = "Tuesday", time_string = "10:00", time = "2025-03-24 10:00:00", cinema_room = self.cinema_room
+        )
+        self.showing_wednesday = Showing.objects.create(
+            movie=self.movie, day = "Wednesday", time_string = "10:00", time = "2025-03-24 10:00:00", cinema_room = self.cinema_room
+        )
+        self.showing_thursday = Showing.objects.create(
+            movie=self.movie, day = "Thursday", time_string = "10:00", time = "2025-03-24 10:00:00", cinema_room = self.cinema_room
+        )
+        self.showing_friday = Showing.objects.create(
+            movie=self.movie, day = "Friday", time_string = "10:00", time = "2025-03-24 10:00:00", cinema_room = self.cinema_room
+        )
+        self.showing_saturday = Showing.objects.create(
+            movie=self.movie, day = "Saturday", time_string = "10:00", time = "2025-03-24 10:00:00", cinema_room = self.cinema_room
+        )
+        self.showing_sunday = Showing.objects.create(
+            movie=self.movie, day = "Sunday", time_string = "10:00", time = "2025-03-24 10:00:00", cinema_room = self.cinema_room
+        )
+
+    def test_get_monday_showings(self):
+        # MagicMock simulates real objects in tests
+        request = MagicMock()
+        request.resolver_match.kwargs = {'pk': str(self.movie.id)}
+        context = get_monday_showings(request)
+
+        self.assertEqual(len(context['monday_showings']), 1)
+        self.assertIn(self.showing_monday, context['monday_showings'])
+
+    def test_get_tuesday_showings(self):
+        request = MagicMock()
+        request.resolver_match.kwargs = {'pk': str(self.movie.id)}
+        context = get_tuesday_showings(request)
+        
+        self.assertEqual(len(context['tuesday_showings']), 1)
+        self.assertIn(self.showing_tuesday, context['tuesday_showings'])
+
+    def test_get_wednesday_showings(self):
+        request = MagicMock()
+        request.resolver_match.kwargs = {'pk': str(self.movie.id)}
+        context = get_wednesday_showings(request)
+        
+        self.assertEqual(len(context['wednesday_showings']), 1)
+        self.assertIn(self.showing_wednesday, context['wednesday_showings'])
+
+    def test_get_thursday_showings(self):
+        request = MagicMock()
+        request.resolver_match.kwargs = {'pk': str(self.movie.id)}
+        context = get_thursday_showings(request)
+        
+        self.assertEqual(len(context['thursday_showings']), 1)
+        self.assertIn(self.showing_thursday, context['thursday_showings'])
+
+    def test_get_friday_showings(self):
+        request = MagicMock()
+        request.resolver_match.kwargs = {'pk': str(self.movie.id)}
+        context = get_friday_showings(request)
+        
+        self.assertEqual(len(context['friday_showings']), 1)
+        self.assertIn(self.showing_friday, context['friday_showings'])
+
+    def test_get_saturday_showings(self):
+        request = MagicMock()
+        request.resolver_match.kwargs = {'pk': str(self.movie.id)}
+        context = get_saturday_showings(request)
+        
+        self.assertEqual(len(context['saturday_showings']), 1)
+        self.assertIn(self.showing_saturday, context['saturday_showings'])
+
+    def test_get_sunday_showings(self):
+        request = MagicMock()
+        request.resolver_match.kwargs = {'pk': str(self.movie.id)}
+        context = get_sunday_showings(request)
+        
+        self.assertEqual(len(context['sunday_showings']), 1)
+        self.assertIn(self.showing_sunday, context['sunday_showings'])
+
+    

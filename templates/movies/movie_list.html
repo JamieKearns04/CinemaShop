@@ -18,9 +18,11 @@
                                 <img class="movie_image" src="{{ movie.cover.url }}" alt="{{ movie.title }}" style="max-width: 100%; height: auto;">
                             </div>
                         </div>
-                        <span class="button-badge">
-                            <strong>{{ average_rating }}</strong> <svg xmlns="http://www.w3.org/2000/svg" height="23px" viewBox="0 -960 960 960" width="23px" fill="#ffb503"><path d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z" /></svg>
-                        </span>
+                        {% if movie.average_rating != 0 %}
+                            <span class="button-badge">
+                                <strong>{{ movie.average_rating }}</strong> <svg xmlns="http://www.w3.org/2000/svg" height="23px" viewBox="0 -960 960 960" width="23px" fill="#ffb503"><path d="m233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z" /></svg>
+                            </span>
+                        {% endif %}
                     </div>
                 {% endif %}
 

@@ -38,6 +38,15 @@ class Movie(models.Model):
     def __str__(self):
         return self.title
 
+    def average_rating(self):
+        reviews = self.reviews.all()
+        
+        if reviews:
+            average = sum(review.rating for review in reviews) / reviews.count()
+            return round(average, 1)
+
+        return 0 # Returns 0 if there is no reviews
+
     def get_absolute_url(self):
         return reverse('movie_detail', args=[str(self.id)])
 
