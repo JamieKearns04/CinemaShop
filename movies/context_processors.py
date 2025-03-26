@@ -38,12 +38,4 @@ def get_sunday_showings(request):
     return {'sunday_showings':showings}
 
 
-def average_review_rating(request):
-    movie_id = request.resolver_match.kwargs.get('pk')
-    reviews = Review.objects.filter(movie_id=movie_id)
-    average_rating = reviews.aggregate(Avg('rating'))['rating__avg']
 
-    if average_rating is None:
-        average_rating = 0.0
-
-    return {'average_rating': average_rating}
