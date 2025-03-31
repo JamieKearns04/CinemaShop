@@ -12,14 +12,14 @@
         {% if user.is_authenticated %}
             {% if user.profile %}
                 <li><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
-                <form action="{% url 'accounts:logout' %}" method="post">
+                <form class="loginout" action="{% url 'accounts:logout' %}" method="post">
                     {% csrf_token %}
                     <button type="submit">Logout</button>
                 </form>
             {% endif %}
         {% else %}
-            <li><a href="{% url 'login' %}">Login</a></li>
-            <li><a href="{% url 'accounts:signup' %}">Sign Up</a></li>
+            <li><a class="loginout" href="{% url 'login' %}">Login</a></li>
+            <li><a class="loginout" href="{% url 'accounts:signup' %}">Sign Up</a></li>
         {%endif%}
     </ul>
 

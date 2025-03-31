@@ -10,21 +10,29 @@
   {% csrf_token %}
   <input type="hidden" name="showing_id" value="{{ showing.id }}">
   
-  <h2>Available Seats:</h2>
+  <h2>Seats:</h2>
   <div class="seats">
-    {% for seat in available_seats %}
-      <div class="seat">
-        <input type="checkbox" name="seats" value="{{ seat.id }}" id="seat-{{ seat.id }}">
+    {% for seat in all_seats %}
+      {% with is_booked=seat.ticket_set.exists %}
+      <div class="seat {% if is_booked %}booked{% endif %}">
+        <input type="checkbox" name="seats" value="{{ seat.id }}" id="seat-{{ seat.id }}"
+        {% if is_booked %}disabled{% endif %}>
         <label for="seat-{{ seat.id }}">Seat {{ seat.seat_number }}</label>
-        <select name="ticket_type_{{ seat.id }}">
-          <option value="adult">Adult ({{ showing.movie.adult_price }})</option>
-          <option value="child">Child ({{ showing.movie.child_price }})</option>
-        </select>
+        {% if not is_booked %}
+          <select name="ticket_type_{{ seat.id }}">
+            <option value="adult">Adult ({{ showing.movie.adult_price }})</option>
+            <option value="child">Child ({{ showing.movie.child_price }})</option>
+          </select>
+        {% else %}
+          <span class="booked-text">Booked</span>
+        {% endif %}
       </div>
+      {% endwith %}
     {% endfor %}
   </div>
-  
-  <button type="submit">Book Selected Seats</button>
+  <div class="seat_but_div">
+  <button class="seat_button" type="submit">Book Selected Seats</button>
+  </div>
 </form>
 
 {% endblock content %}

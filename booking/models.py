@@ -14,6 +14,7 @@ class CinemaRoom(models.Model):
 class Seat(models.Model):
     cinema_room = models.ForeignKey(CinemaRoom,on_delete=models.CASCADE)
     seat_number = models.CharField(max_length=10)
+    is_booked = models.BooleanField(default=False)
     
     class Meta:
         unique_together = ['cinema_room', 'seat_number']
