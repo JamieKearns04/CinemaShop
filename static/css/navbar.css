@@ -79,3 +79,16 @@ nav li:first-child{
         display: block;
     }
 }
+
+button {
+    padding: 10px 20px;
+    background-color: #be03be;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    justify-content: center;
+}
+button:hover {
+    background-color: #520447;
+  }

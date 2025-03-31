@@ -11,6 +11,11 @@
   border-radius: 5px;
   cursor: pointer;
 }
+.booked {
+  background-color: red;
+  opacity: .2;
+  pointer-events: none;
+}
 .seat input[type="checkbox"] {
   display: none;
 }
@@ -27,14 +32,17 @@
   margin-top: 5px;
   width: 100%;
 }
-button {
+.seat_button {
   padding: 10px 20px;
   background-color: #4CAF50;
   color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  justify-content: center;
 }
-button:hover {
-  background-color: #45a049;
+.seat_but_div {
+  display: flex;
+  justify-content: center;
 }
+

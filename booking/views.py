@@ -17,17 +17,11 @@ stripe.api_key = settings.STRIPE_SECRET_KEY
 def booking_seat_selection(request, showing_id):
     showing = get_object_or_404(Showing, id=showing_id)
     
-    booked_seats = Seat.objects.filter(
-        ticket__booking__showing=showing
-    ).values_list('id', flat=True)
-    
-    available_seats = Seat.objects.filter(
-        cinema_room=showing.cinema_room 
-    ).exclude(id__in=booked_seats)
+    all_seats = Seat.objects.filter(cinema_room=showing.cinema_room)
     
     return render(request, 'booking/seat_selection.html',{
         'showing': showing,
-        'available_seats': available_seats,
+        'all_seats': all_seats,
     })
 
 @login_required
@@ -38,7 +32,7 @@ def process_booking(request):
         selected_seat_ids = request.POST.getlist('seats')
         
         booked_seats = Seat.objects.filter(
-            ticket__booking__showing=showing
+            is_booked=True, cinema_room=showing.cinema_room
         ).values_list('id', flat=True)
         
         valid_seats = [
@@ -84,6 +78,8 @@ def process_booking(request):
         
         for seat_id in valid_seats:
             seat = Seat.objects.get(id=seat_id)
+            seat.is_booked = True
+            seat.save()
             ticket_type = request.POST.get(f'ticket_type_{seat_id}')
             
             qr = qrcode.QRCode(
