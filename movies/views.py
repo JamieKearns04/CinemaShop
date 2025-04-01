@@ -63,3 +63,9 @@ def add_review(request, pk):
     }
 
     return render(request, 'movies/review_new.html', context)
+
+
+class MovieListViewHomePage(ListView):
+    model = Movie
+    context_object_name = 'movie_slideshow'
+    template_name = 'home.html'

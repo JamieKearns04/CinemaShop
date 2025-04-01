@@ -1,28 +1,42 @@
 {% extends 'base.html' %}
-
+{% load static %}
 {% block content %}
 
-{% load static %}
 
-    <body class="bg-dark text-white">
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-12">
-                    <img src="{% static 'images/banner-cinema.jpg' %}" alt="Movie Image" class="banner">
-                    <h1 class="text-center my_title">Welcome To Our Cinema</h1>
-                    <p class="text-justify">
-                        Welcome to your favorite movie haven! Check into a multi-creative space-themed environment in the
-                        middle of the busiest area where we not only provide a movie-watching arena but an experience that
-                        keeps you coming back. We have 4 intimate screens across our cinema with a capacity of 60 seats
-                        showcasing our eclectic mix of films.
-                        Our special screenings, festivals, and retrospectives. Our loyal clientele loves our welcoming vibe,
-                        varied film offerings, and commitment to challenge the mainstream. If you're a film lover or just
-                        looking for a fun evening out, you'll find plenty to love here. Find out why our program is
-                        literally the best cinematic experience you will ever have. See you at the movies!
-                    </p>
-                </div>
+    <div class="slideshow" data-slideshow>
+        <button class="slideshow-button prev" data-slideshow-button="prev">&#8656;</button>
+        <button class="slideshow-button next" data-slideshow-button="next">&#8658;</button>
+        <ul data-slides>
+            {% for movie in movies %}
+                <li class="slide" data-active>
+                    <a href="{{ movie.get_absolute_url }}">
+                        <img class="thumbnail" src="{{ movie.thumbnail_cover.url }}" alt="{{ movie.title }}">
+                    </a>
+                </li>
+            {% endfor %}
+        </ul> 
+    </div>
+
+
+
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <img src="{% static 'images/banner-cinema.jpg' %}" alt="Movie Image" class="banner">
+                <h1 class="text-center my_title">Welcome To Our Cinema</h1>
+                <p class="text-justify">
+                    Welcome to your favorite movie haven! Check into a multi-creative space-themed environment in the
+                    middle of the busiest area where we not only provide a movie-watching arena but an experience that
+                    keeps you coming back. We have 4 intimate screens across our cinema with a capacity of 60 seats
+                    showcasing our eclectic mix of films.
+                    Our special screenings, festivals, and retrospectives. Our loyal clientele loves our welcoming vibe,
+                    varied film offerings, and commitment to challenge the mainstream. If you're a film lover or just
+                    looking for a fun evening out, you'll find plenty to love here. Find out why our program is
+                    literally the best cinematic experience you will ever have. See you at the movies!
+                </p>
             </div>
         </div>
-    </body>
+    </div>
 
 {% endblock content %}

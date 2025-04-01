@@ -1,4 +1,4 @@
-from movies.models import Showing, Review
+from movies.models import Movie, Showing, Review
 from django.db.models import Avg
 
 # Gathers the showings for a particular movie on a given day.
@@ -38,4 +38,7 @@ def get_sunday_showings(request):
     return {'sunday_showings':showings}
 
 
-
+def get_movie_thumbnails(request):
+    movies = Movie.objects.filter(on_display=True)
+    return {'movies': movies}
+    

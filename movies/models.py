@@ -17,11 +17,19 @@ class Movie(models.Model):
     description = models.TextField(blank=True)
     publisher = models.CharField(max_length=200)
     image = models.ImageField(upload_to='movie_images', blank=True)
+    thumbnail = models.ImageField(upload_to='movie_thumbnails', blank=True)
+    on_display = models.BooleanField(default=False) # Used to filter if the movie is being displayed on the home page or not.
     adult_price = models.DecimalField(max_digits=6, decimal_places=2)
     child_price = models.DecimalField(max_digits=6, decimal_places=2)
     cover = ImageSpecField( 
         source='image', 
         processors=[ResizeToFill(250, 350)],
+        format='png',
+        options={'quality':60}
+    )
+    thumbnail_cover = ImageSpecField(
+        source='thumbnail', 
+        processors=[ResizeToFill(600, 350)],
         format='png',
         options={'quality':60}
     )

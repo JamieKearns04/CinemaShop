@@ -5,3 +5,46 @@
     object-fit: cover;
     border-radius: 30px;
 }
+
+.slideshow > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.slide[data-active] {
+    opacity: 1;
+}
+
+.slide > img {
+    object-position: center;
+}
+
+.slideshow-button {
+    position: absolute;
+    background: none;
+    border: none;
+    font-size: 4rem;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    color: #8e518d6d;
+    cursor: pointer;
+    border-radius: .25rem;
+    padding: 0 0.5rem;
+    background-color: rgba(0, 0, 0, .1);
+}
+
+.slideshow-button.prev {
+    left: 1rem;
+}
+
+.slideshow-button.next {
+    right: 1rem;
+}
