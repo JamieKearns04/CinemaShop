@@ -1,7 +1,8 @@
 nav{
     color: white;
-    box-shadow: 0.5rem 0.5rem 0.5rem 0.15rem rgba(21, 49, 164, 0.436);
+    box-shadow: 0.5rem 0.5rem 0.5rem 0.15rem rgba(255, 255, 255, 0.119);
     background-color: #8e518d;
+    position: sticky;
 }
 
 nav ul {
