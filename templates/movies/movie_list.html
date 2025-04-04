@@ -15,7 +15,9 @@
                     <div class="button-wrapper">
                         <div id="img_container" class="row">
                             <div id="cover" class="col mx-auto d-flex justify-content-center">
-                                <img class="movie_image" src="{{ movie.cover.url }}" alt="{{ movie.title }}" style="max-width: 100%; height: auto;">
+                                <a href="{{ movie.get_absolute_url }}">
+                                    <img class="movie_image" src="{{ movie.cover.url }}" alt="{{ movie.title }}" style="max-width: 100%; height: auto;">
+                                </a>
                             </div>
                         </div>
                         {% if movie.average_rating != 0 %}
