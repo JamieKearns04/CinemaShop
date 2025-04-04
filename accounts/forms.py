@@ -28,7 +28,7 @@ class ProfileForm(forms.ModelForm):
 class MovieForm(forms.ModelForm):
     class Meta:
         model = Movie
-        fields = ['title', 'description', 'publisher', 'image', 'adult_price', 'child_price', 'available']
+        fields = ['title', 'description', 'publisher', 'image', 'thumbnail', 'on_display', 'adult_price', 'child_price', 'available']
 
 class ShowingForm(forms.ModelForm):
     class Meta:

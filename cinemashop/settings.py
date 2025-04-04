@@ -84,6 +84,7 @@ TEMPLATES = [
                 'movies.context_processors.get_friday_showings',
                 'movies.context_processors.get_saturday_showings',
                 'movies.context_processors.get_sunday_showings',
+                'movies.context_processors.get_movie_thumbnails',
             ],
         },
     },
