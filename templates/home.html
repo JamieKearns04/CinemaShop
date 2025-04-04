@@ -2,21 +2,37 @@
 {% load static %}
 {% block content %}
 
+    <p class="page_route">
+        <a href="{%url 'home' %}">Home</a> /
+    </p>
 
-    <div class="slideshow" data-slideshow>
-        <button class="slideshow-button prev" data-slideshow-button="prev">&#8656;</button>
-        <button class="slideshow-button next" data-slideshow-button="next">&#8658;</button>
-        <ul data-slides>
-            {% for movie in movies %}
-                <li class="slide" data-active>
-                    <a href="{{ movie.get_absolute_url }}">
-                        <img class="thumbnail" src="{{ movie.thumbnail_cover.url }}" alt="{{ movie.title }}">
-                    </a>
-                </li>
-            {% endfor %}
-        </ul> 
+    <div class="row">
+        <h3 id="whatsHot">What's Hot!</h3>
+        <!--SlideShow of advertised movies-->
+        <div class="slider">
+            <div class="list">
+                {% for movie in movies %}
+                    <div class="item">
+                        <a href="{{ movie.get_absolute_url }}">
+                            <img class="thumbnail" src="{{ movie.thumbnail_cover.url }}" alt="{{ movie.title }}">
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="buttons">
+                <button id="prev"><</button>
+                <button id="next">></button>
+            </div>
+
+            <!--Must manually be updated to correspond with the number of movies being shown-->
+            <div class="dots">
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+            </div>
+        </div>
     </div>
-
 
 
 
@@ -38,5 +54,6 @@
             </div>
         </div>
     </div>
+
 
 {% endblock content %}

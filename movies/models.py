@@ -29,7 +29,7 @@ class Movie(models.Model):
     )
     thumbnail_cover = ImageSpecField(
         source='thumbnail', 
-        processors=[ResizeToFill(600, 350)],
+        processors=[ResizeToFill(900, 525)],
         format='png',
         options={'quality':60}
     )

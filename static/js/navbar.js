@@ -11,9 +11,4 @@ function hideSideBar(){
     console.log("hide");
 }
 
-// Meant to hide sidebar on load
-/*
-document.addEventListener('DOMContentLoaded', function() {
-    hideSideBar(); 
-});
-*/
+
