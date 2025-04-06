@@ -6,35 +6,31 @@
         <a href="{%url 'home' %}">Home</a> /
     </p>
 
-    <div class="row">
-        <h3 id="whatsHot">What's Hot!</h3>
-        <!--SlideShow of advertised movies-->
-        <div class="slider">
-            <div class="list">
-                {% for movie in movies %}
-                    <div class="item">
-                        <a href="{{ movie.get_absolute_url }}">
-                            <img class="thumbnail" src="{{ movie.thumbnail_cover.url }}" alt="{{ movie.title }}">
-                        </a>
-                    </div>
-                {% endfor %}
-            </div>
+    <h3 id="whatsHot">What's Hot!</h3>
+    <!--SlideShow of advertised movies-->
+    <div class="slider">
+        <div class="list">
+            {% for movie in movies %}
+                <div class="item">
+                    <a href="{{ movie.get_absolute_url }}">
+                        <img class="thumbnail" src="{{ movie.thumbnail_cover.url }}" alt="{{ movie.title }}">
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
 
-            <div class="buttons">
-                <button id="prev"><</button>
-                <button id="next">></button>
-            </div>
+        <div class="buttons">
+            <button id="prev"><</button>
+            <button id="next">></button>
+        </div>
 
-            <!--Must manually be updated to correspond with the number of movies being shown-->
-            <div class="dots">
-                <li class="active"></li>
-                <li></li>
-                <li></li>
-            </div>
+        <!--Must manually be updated to correspond with the number of movies being shown-->
+        <div class="dots">
+            <li class="active"></li>
+            <li></li>
+            <li></li>
         </div>
     </div>
-
-
 
     <div class="container-fluid">
         <div class="row">

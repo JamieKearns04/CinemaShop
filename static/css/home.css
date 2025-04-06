@@ -21,7 +21,7 @@
     left: 0;
     height: 100%;
     display: flex;
-    width: max-content;
+    width: 100%;
     transition: 1s;
 }
 
