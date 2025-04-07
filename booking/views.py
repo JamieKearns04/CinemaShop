@@ -118,8 +118,28 @@ def booking_success(request):
     ).order_by('-created_at').first()
     
     return render(request, 'booking/booking_success.html', {
-        'booking': booking
+        'booking': booking,
     })
 
 def booking_cancel(request):
     return render(request, 'booking/booking_cancel.html')
+
+@login_required
+def order_history(request):
+    bookings = Booking.objects.filter(user=request.user).order_by('-created_at')
+    
+    return render(request, 'booking/order_history.html', {
+        'bookings': bookings,
+    })
+
+@login_required
+def order_details(request, booking_id):
+    booking = get_object_or_404(Booking, id=booking_id, user=request.user)
+    tickets = Ticket.objects.filter(booking=booking)
+    total = sum(ticket.price for ticket in tickets)
+    
+    return render(request, 'booking/order_details.html', {
+        'booking': booking,
+        'tickets': tickets,
+        'total': total
+    })

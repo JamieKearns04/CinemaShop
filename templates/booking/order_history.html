@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="history_container mt-0 m-5 mb-0">
+    <h2 class="text-center">Your Order History</h2>
+    
+    {% if bookings %}
+        <div class="list-group mt-0 m-5">
+            {% for booking in bookings %}
+                <a href="{% url 'order_details' booking.id %}" class="list-group-item list-group-item-action">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">{{ booking.showing.movie.title }}</h5>
+                        <small class="text-muted">Purchased {{ booking.created_at|date:"j F, Y" }}</small>
+                    </div>
+                    <p class="mb-1">
+                        Screen: {{ booking.showing.cinema_room.name }}<br>
+                        Time: {{ booking.showing.time|date:"j F, Y, g:i a" }}<br>
+                        Status: <span class="badge 
+                            {% if booking.status == 'paid' %}bg-success
+                            {% elif booking.status == 'canceled' %}bg-danger
+                            {% else %}bg-warning{% endif %}">
+                            {{ booking.get_status_display }}
+                        </span>
+                    </p>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info mt-3">
+            You haven't made any bookings yet.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
