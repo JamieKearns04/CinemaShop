@@ -6,7 +6,6 @@
                 <svg class="close-menu-button" xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px" fill="#e8eaed"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
             </a>
         </li>
-        <li><a href="{%url 'home' %}">The Pictures</a></li>
         <li><a href="{% url 'movie_list' %}">Movies</a></li>
         <li><a href="#">About</a></li>
         {% if user.is_authenticated %}
@@ -19,7 +18,7 @@
                 
                 <form class="loginout" action="{% url 'accounts:logout' %}" method="post">
                     {% csrf_token %}
-                    <button type="submit">Logout</button>
+                    <button class="logout_button" type="submit">Logout</button>
                 </form>
             {% endif %}
         {% else %}
@@ -29,15 +28,24 @@
     </ul>
 
     <ul>
-        <li><a href="{%url 'home' %}">The Pictures</a></li>
+        <li>
+            <a href="{%url 'home' %}">
+                The Pictures &nbsp;
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-camera-reels" viewBox="0 0 16 16">
+                    <path d="M6 3a3 3 0 1 1-6 0 3 3 0 0 1 6 0M1 3a2 2 0 1 0 4 0 2 2 0 0 0-4 0"/>
+                    <path d="M9 6h.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 7.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 16H2a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm6 8.73V7.27l-3.5 1.555v4.35zM1 8v6a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1"/>
+                    <path d="M9 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6M7 3a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/>
+                </svg>
+            </a>
+        </li>
         <li class="hideOnMobile"><a href="{% url 'movie_list' %}">Movies</a></li>
         <li class="hideOnMobile"><a href="#">About</a></li>
 
         <!--Search Bar-->
         <li>
-            <form class="d-flex" action="{% url 'search_app:searchResult' %}" method="get">
-                <input name="q" class="from-control me-2 mt-2 mb-2" type="search" placeholder="Search" aria-label="Search">
-                <button class="btn btn-outline-success  me-2 mt-2 mb-2"  type="submit">Search</button>
+            <form class="search d-flex" action="{% url 'search_app:searchResult' %}" method="get">
+                <input name="q" class="searchInput from-control" type="search" placeholder="Search" aria-label="Search">
+                <button class="searchButton"  type="submit">Search</button>
             </form>
         </li>
         {% if user.is_authenticated %}
@@ -47,11 +55,12 @@
                 {% if is_manager %}
                     <li class="hideOnMobile"><a href="{% url 'accounts:manager_dashboard' %}">Manager Dashboard</a></li>
                 {% endif %}
-
-                <form action="{% url 'accounts:logout' %}" method="post">
-                    {% csrf_token %}
-                    <button type="submit">Logout</button>
-                </form>
+                <li class="hideOnMobile" id="logoutButton">
+                    <form action="{% url 'accounts:logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="logout_button" type="submit">Logout</button>
+                    </form>
+                </li>
             {% endif %}
         {% else %}
             <li class="hideOnMobile"><a href="{% url 'login' %}">Login</a></li>
