@@ -67,7 +67,37 @@ nav li:first-child{
     fill: black;
 }
 
-@media(max-width: 800px){
+.search {
+    background-color: white;
+    margin: 0rem;
+    padding: 0.1rem;
+    border-radius: 0.5rem;
+    margin-top: 0.35rem;
+}
+
+.searchInput{
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+    padding: 0.25rem;
+}
+
+.searchButton {
+    margin: 0;
+    padding: 0.4rem;
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+#logoutButton {
+    margin-top: 0.35rem;
+    margin-right: 0.25rem;
+}
+
+@media(max-width: 815px){
     .sidebar{
         display: flex;
     }
@@ -78,6 +108,17 @@ nav li:first-child{
 
     .menu-button {
         display: block;
+    }
+}
+
+@media(max-width: 950px){
+    nav a {
+        padding: 0 0.5rem;
+    }
+
+    .logout_button {
+        margin-top: 0.2rem;
+        padding: 0.5rem;
     }
 }
 
