@@ -3,6 +3,8 @@ nav{
     box-shadow: 0.5rem 0.5rem 0.5rem 0.15rem rgba(255, 255, 255, 0.119);
     background-color: #8e518d;
     position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 nav ul {
@@ -25,14 +27,16 @@ nav a{
     display: flex;
     align-items: center;
     color: black;
+    border-radius: 1rem;
 }
 
 nav a:hover{
-    background-color: #f0f0f0;
+    background-color: #b266b1;
 }
 
 nav li:first-child{
     margin-right: auto;
+    margin-left: 0.25rem;
 }
 
 .sidebar {
@@ -73,6 +77,8 @@ nav li:first-child{
     padding: 0.1rem;
     border-radius: 0.5rem;
     margin-top: 0.35rem;
+    margin-right: 0.25rem;
+    margin-left: 0.25rem;
 }
 
 .searchInput{
@@ -94,7 +100,18 @@ nav li:first-child{
 
 #logoutButton {
     margin-top: 0.35rem;
-    margin-right: 0.25rem;
+    margin-right: 0.5rem;
+    margin-left: 0.5rem;
+}
+
+.logout_button_sidebar {
+    width: 100%;
+    padding-right: 5rem;
+    padding-left: 5rem;
+}
+.logout_button_container_sidebar {
+    display: flex;
+    justify-content: center;
 }
 
 @media(max-width: 815px){
@@ -119,6 +136,34 @@ nav li:first-child{
     .logout_button {
         margin-top: 0.2rem;
         padding: 0.5rem;
+    }
+}
+
+@media(max-width: 440px){
+    nav li a:first-child{
+        width: 100%;
+    }
+    
+
+    .search {
+        background-color: white;
+        margin: 0rem;
+        padding: 0.1rem;
+        border-radius: 0.5rem;
+        margin-top: 0.45rem;
+        margin-right: 0.25rem;
+        margin-left: auto;
+        width: 70%;
+    }
+    
+    .searchInput{
+        padding: 0.1rem;
+        width: 70%;
+    }
+    
+    .searchButton {
+        margin: 0;
+        padding: 0.25rem;
     }
 }
 

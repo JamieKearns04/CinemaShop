@@ -15,11 +15,13 @@
                 {% if is_manager %}
                     <li><a href="{% url 'accounts:manager_dashboard' %}">Manager Dashboard</a></li>
                 {% endif %}
+                <li class="logout_button_container_sidebar">
+                    <form class="loginout" action="{% url 'accounts:logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="logout_button_sidebar" type="submit">Logout</button>
+                    </form>
+                </li>
                 
-                <form class="loginout" action="{% url 'accounts:logout' %}" method="post">
-                    {% csrf_token %}
-                    <button class="logout_button" type="submit">Logout</button>
-                </form>
             {% endif %}
         {% else %}
             <li><a class="loginout" href="{% url 'login' %}">Login</a></li>
