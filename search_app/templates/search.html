@@ -14,11 +14,25 @@ Search - Movies
 </p>
 
 <div class="container mt-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <h5>Title</h5>
+        </div>
+        <div class="col-md-4">
+            <h5>Publisher</h5>
+        </div>
+        <div class="col-md-2">
+            <h5>Min Price</h5>
+        </div>
+        <div class="col-md-2">
+            <h5>Max Price</h5>
+        </div>
+    </div>
     <form method="get" class="row g-3 mb-4">
-        <div class="col-md-3">
+        <div class="col-md-4">
             <input type="text" name="title" class="form-control" placeholder="Title" value="{{ request.GET.title }}">
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <input type="text" name="publisher" class="form-control" placeholder="Publisher"
                 value="{{ request.GET.publisher }}">
         </div>
@@ -31,7 +45,7 @@ Search - Movies
                 value="{{ request.GET.max_price }}">
         </div>
         <div class="col-md-12 text-center">
-            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="submit" class="btn btn-outline-primary w-50">Search</button>
         </div>
     </form>
     <p class="text-center my_search_text">

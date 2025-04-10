@@ -6,7 +6,11 @@
         <a href="{%url 'home' %}">Home</a> /
     </p>
 
-    <h3 id="whatsHot">What's Hot!</h3>
+    <div class="row">
+        <div class="col">
+            <h4 id="whatsHot">Have a look at some of our top movies right now!</h4>
+        </div>
+    </div>
     <!--SlideShow of advertised movies-->
     <div class="slider">
         <div class="list">
@@ -33,11 +37,13 @@
     </div>
 
     <div class="container-fluid">
-        <div class="row">
-            <div class="col-12">
+        <div class="row justify-content-center">
+            <div class="col-10">
                 <img src="{% static 'images/banner-cinema.jpg' %}" alt="Movie Image" class="banner">
+            </div>
+            <div class="homepage_content col-7">
                 <h1 class="text-center my_title">Welcome To Our Cinema</h1>
-                <p class="text-justify">
+                <p class="homepage_text text-justify">
                     Welcome to your favorite movie haven! Check into a multi-creative space-themed environment in the
                     middle of the busiest area where we not only provide a movie-watching arena but an experience that
                     keeps you coming back. We have 4 intimate screens across our cinema with a capacity of 60 seats
