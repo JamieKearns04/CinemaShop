@@ -1,6 +1,9 @@
+
 from django.db import models
 from django.contrib.auth import get_user_model
 import uuid
+from django.core.validators import MinValueValidator, MaxValueValidator
+from vouchers.models import Voucher
 
 # Create your models here.
 
@@ -33,6 +36,15 @@ class Booking(models.Model):
     stripe_payment_id = models.CharField(max_length=255)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default = 'pending')
     created_at = models.DateTimeField(auto_now_add=True)
+    voucher = models.ForeignKey(Voucher, 
+                                related_name='bookings', 
+                                null=True, 
+                                blank=True, 
+                                on_delete=models.SET_NULL)
+    discount = models.IntegerField(default=0, 
+                                validators=[MinValueValidator(0), 
+                                MaxValueValidator(100)])
+
 
 def qr_code_upload_path(instance, filename):
     return f'tickets/qr_codes/{uuid.uuid4()}.png'
@@ -48,7 +60,3 @@ class Ticket(models.Model):
     ticket_type = models.CharField(max_length=10, choices = TICKET_TYPE)
     price = models.DecimalField(max_digits=6, decimal_places=2)
     qr_code = models.ImageField(upload_to=qr_code_upload_path, blank=True)
-
-
-    
-    

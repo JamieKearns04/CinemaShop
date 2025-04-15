@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'movies',
     'booking',
     'search_app',
+    'vouchers',
     
     # 3rd party
     'crispy_forms',

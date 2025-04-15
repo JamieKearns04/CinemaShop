@@ -30,9 +30,49 @@
       {% endwith %}
     {% endfor %}
   </div>
+  
   <div class="seat_but_div">
-  <button class="seat_button" type="submit">Book Selected Seats</button>
+    <button class="seat_button" type="submit">Book Selected Seats</button>
   </div>
+</form>
+
+{% if voucher %}
+<table>
+  <tbody>
+    <tr class="subtotal">
+      <td>Total</td>
+      <td colspan="4"></td>
+      <td class="num">€{{ total|floatformat:"2" }}</td>
+    </tr>
+    <tr>
+      <td>
+        "{{ voucher.code }}" voucher ({{ voucher.discount }}% off)
+      </td>
+      <td colspan="4"></td>
+      <td class="num neg">- €{{ discount|floatformat:"2" }}</td>
+    </tr>
+    <tr class="total">
+      <td>Total</td>
+      <td colspan="4"></td>
+      <td class="num">€{{ new_total|floatformat:"2" }}</td>
+    </tr>
+  </tbody>
+</table>
+{% else %}
+  <tr class="total">
+    <td>Total</td>
+    <td colspan="4"></td>
+    <td class="num">€{{ total|floatformat:"2" }}</td>
+  </tr>
+{% endif %}
+
+<p>Apply a voucher:</p>
+<form action="{% url 'vouchers:apply' %}" method="post">
+  {{ voucher_apply_form }}
+  <input type="text" name="voucher_code" id="voucher_code" placeholder="Enter code here">
+  <input type="submit" value="Apply">
+
+  {% csrf_token %}
 </form>
 
 {% endblock content %}
