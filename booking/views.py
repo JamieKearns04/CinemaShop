@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from movies.models import Showing, Movie
 from booking.models import Seat, Booking, Ticket
+from vouchers.models import Voucher
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse
 from django.conf import settings
@@ -9,19 +10,36 @@ from io import BytesIO
 import uuid
 import stripe
 import qrcode
+from decimal import Decimal
 
 # Create your views here.
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
 def booking_seat_selection(request, showing_id):
+    request.session['showing_id'] = showing_id
     showing = get_object_or_404(Showing, id=showing_id)
-    
     all_seats = Seat.objects.filter(cinema_room=showing.cinema_room)
     
+    # Checking if a voucher has been applied or not
+    voucher = None
+    voucher_id = request.session.get('voucher_id')
+    if voucher_id:
+        try:
+            voucher = Voucher.objects.get(id=voucher_id)
+
+        except Voucher.DoesNotExist:
+            voucher = None
+
+    discount = 0 
+    if voucher:
+        discount = voucher.discount / 100
+
     return render(request, 'booking/seat_selection.html',{
         'showing': showing,
         'all_seats': all_seats,
+        'voucher': voucher,
+        'discount': discount,
     })
 
 @login_required
@@ -30,19 +48,21 @@ def process_booking(request):
         showing_id = request.POST.get('showing_id')
         showing = get_object_or_404(Showing, id=showing_id)
         selected_seat_ids = request.POST.getlist('seats')
-        
+
         booked_seats = Seat.objects.filter(
-            is_booked=True, cinema_room=showing.cinema_room
+            is_booked=True, 
+            cinema_room=showing.cinema_room
         ).values_list('id', flat=True)
-        
+
         valid_seats = [
             int(seat_id) for seat_id in selected_seat_ids
             if int(seat_id) not in booked_seats
         ]
-        
+
         if not valid_seats:
             return redirect('booking_cancel')
-        
+
+        # Calculate total ticket price
         total = 0
         price_map = {
             'adult': showing.movie.adult_price,
@@ -51,7 +71,24 @@ def process_booking(request):
         for seat_id in valid_seats:
             ticket_type = request.POST.get(f'ticket_type_{seat_id}', 'adult')
             total += price_map[ticket_type]
-            
+
+        # Apply Voucher Discount
+        discount = 0
+        voucher_id = request.session.get('voucher_id')
+        voucher = None
+
+        if voucher_id:
+            try:
+                voucher = Voucher.objects.get(id=voucher_id)
+                discount = total * (voucher.discount / Decimal('100'))
+
+            except Voucher.DoesNotExist:
+                request.session['voucher_id'] = None
+        
+        # Updates the total if it has a voucher discount applied
+        new_total = total - discount
+
+        # Stripe payment integration
         session = stripe.checkout.Session.create(
             payment_method_types=['card'],
             line_items=[{
@@ -60,7 +97,7 @@ def process_booking(request):
                     'product_data': {
                         'name': f'Tickets for {showing.movie}'
                     },
-                    'unit_amount': int(total * 100),
+                    'unit_amount': int(new_total * 100),
                 },
                 'quantity': 1,
             }],
@@ -68,38 +105,33 @@ def process_booking(request):
             success_url=request.build_absolute_uri(reverse('booking_success')),
             cancel_url=request.build_absolute_uri(reverse('booking_cancel')),
         )
-        
+
+        # Create booking with voucher details
         booking = Booking.objects.create(
             user=request.user,
             showing=showing,
             stripe_payment_id=session.id,
-            status='pending'
+            status='pending',
+            voucher=voucher,
+            discount=discount
         )
-        
+
+        # Update booked seats and generate QR codes
         for seat_id in valid_seats:
             seat = Seat.objects.get(id=seat_id)
             seat.is_booked = True
             seat.save()
             ticket_type = request.POST.get(f'ticket_type_{seat_id}')
-            
-            qr = qrcode.QRCode(
-                version=1,
-                error_correction=qrcode.constants.ERROR_CORRECT_L,
-                box_size=10,
-                border=4,
-            )
+
             qr_data = f"""MOVIE: {showing.movie.title}
 SEAT: {seat.seat_number}
 SCREEN: {showing.cinema_room.name}
 TIME: {showing.time.strftime('%d %b %Y %H:%M')}"""
 
-            qr.add_data(qr_data)
-            qr.make(fit=True)
-            img = qr.make_image(fill_color="black", back_color="white")
-            
+            qr = qrcode.make(qr_data)
             buffer = BytesIO()
-            img.save(buffer, format="PNG")
-            
+            qr.save(buffer, format="PNG")
+
             ticket = Ticket.objects.create(
                 booking=booking,
                 seat=seat,
@@ -108,7 +140,7 @@ TIME: {showing.time.strftime('%d %b %Y %H:%M')}"""
             )
             ticket.qr_code.save(f'qr_{ticket.id}.png', File(buffer))
             ticket.save()
-        
+
         return redirect(session.url)
     return redirect('home')
 
@@ -137,9 +169,15 @@ def order_details(request, booking_id):
     booking = get_object_or_404(Booking, id=booking_id, user=request.user)
     tickets = Ticket.objects.filter(booking=booking)
     total = sum(ticket.price for ticket in tickets)
-    
+
+    # Apply Voucher Discount
+    discount = booking.discount if booking.voucher else 0
+    final_total = total - discount
+
     return render(request, 'booking/order_details.html', {
         'booking': booking,
         'tickets': tickets,
-        'total': total
+        'total': total,
+        'discount': discount,
+        'final_total': final_total
     })
