@@ -6,6 +6,34 @@
 <h3>Time: {{ showing.time }}</h3>
 <h3>Screen: {{ showing.cinema_room.name }}</h3>
 
+{% if voucher %}
+<table>
+  <tbody>
+    <tr>
+      <td>
+        "{{ voucher.code }}" voucher ({{ voucher.discount }}% off) will be applied at checkout
+      </td>
+      
+    </tr>
+  </tbody>
+</table>
+{% else %}
+  <tr class="total">
+    <td>Total</td>
+    <td colspan="4"></td>
+    <td class="num">€{{ total|floatformat:"2" }}</td>
+  </tr>
+{% endif %}
+
+<p>Apply a voucher:</p>
+<form action="{% url 'vouchers:apply' %}" method="post">
+  {{ voucher_apply_form }}
+  <input type="text" name="code" id="voucher_code" placeholder="Enter code here">
+  <input type="submit" value="Apply">
+
+  {% csrf_token %}
+</form>
+
 <form method="post" action="{% url 'process_booking' %}">
   {% csrf_token %}
   <input type="hidden" name="showing_id" value="{{ showing.id }}">
@@ -36,32 +64,6 @@
   </div>
 </form>
 
-{% if voucher %}
-<table>
-  <tbody>
-    <tr>
-      <td>
-        "{{ voucher.code }}" voucher ({{ voucher.discount }}% off) applied at checkout
-      </td>
-      
-    </tr>
-  </tbody>
-</table>
-{% else %}
-  <tr class="total">
-    <td>Total</td>
-    <td colspan="4"></td>
-    <td class="num">€{{ total|floatformat:"2" }}</td>
-  </tr>
-{% endif %}
 
-<p>Apply a voucher:</p>
-<form action="{% url 'vouchers:apply' %}" method="post">
-  {{ voucher_apply_form }}
-  <input type="text" name="code" id="voucher_code" placeholder="Enter code here">
-  <input type="submit" value="Apply">
-
-  {% csrf_token %}
-</form>
 
 {% endblock content %}

@@ -85,6 +85,7 @@ def process_booking(request):
             except Voucher.DoesNotExist:
                 request.session['voucher_id'] = None
         
+        # Updates the total if it has a voucher discount applied
         new_total = total - discount
 
         # Stripe payment integration
