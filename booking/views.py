@@ -1,6 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from movies.models import Showing, Movie
 from booking.models import Seat, Booking, Ticket
+from vouchers.models import Voucher
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse
 from django.conf import settings
@@ -9,19 +10,36 @@ from io import BytesIO
 import uuid
 import stripe
 import qrcode
+from decimal import Decimal
 
 # Create your views here.
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
 def booking_seat_selection(request, showing_id):
+    request.session['showing_id'] = showing_id
     showing = get_object_or_404(Showing, id=showing_id)
-    
     all_seats = Seat.objects.filter(cinema_room=showing.cinema_room)
     
+    # Checking if a voucher has been applied or not
+    voucher = None
+    voucher_id = request.session.get('voucher_id')
+    if voucher_id:
+        try:
+            voucher = Voucher.objects.get(id=voucher_id)
+
+        except Voucher.DoesNotExist:
+            voucher = None
+
+    discount = 0 
+    if voucher:
+        discount = voucher.discount / 100
+
     return render(request, 'booking/seat_selection.html',{
         'showing': showing,
         'all_seats': all_seats,
+        'voucher': voucher,
+        'discount': discount,
     })
 
 @login_required
@@ -32,7 +50,8 @@ def process_booking(request):
         selected_seat_ids = request.POST.getlist('seats')
 
         booked_seats = Seat.objects.filter(
-            is_booked=True, cinema_room=showing.cinema_room
+            is_booked=True, 
+            cinema_room=showing.cinema_room
         ).values_list('id', flat=True)
 
         valid_seats = [
@@ -55,17 +74,18 @@ def process_booking(request):
 
         # Apply Voucher Discount
         discount = 0
-        voucher_id = request.POST.get('voucher_id')
+        voucher_id = request.session.get('voucher_id')
         voucher = None
+
         if voucher_id:
             try:
                 voucher = Voucher.objects.get(id=voucher_id)
                 discount = total * (voucher.discount / Decimal('100'))
-                new_total = total - discount
+
             except Voucher.DoesNotExist:
-                new_total = total
-        else:
-            new_total = total
+                request.session['voucher_id'] = None
+        
+        new_total = total - discount
 
         # Stripe payment integration
         session = stripe.checkout.Session.create(
