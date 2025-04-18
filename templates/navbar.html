@@ -7,7 +7,6 @@
             </a>
         </li>
         <li><a href="{% url 'movie_list' %}">Movies</a></li>
-        <li><a href="#">About</a></li>
         {% if user.is_authenticated %}
             {% if user.profile %}
                 <li><a href="{% url 'accounts:show_profile' user.profile.pk %}">Account</a></li>
@@ -41,7 +40,6 @@
             </a>
         </li>
         <li class="hideOnMobile"><a href="{% url 'movie_list' %}">Movies</a></li>
-        <li class="hideOnMobile"><a href="#">About</a></li>
 
         <!--Search Bar-->
         <li>

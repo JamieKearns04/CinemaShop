@@ -12,6 +12,7 @@ from .context_processors import (
     get_friday_showings,
     get_saturday_showings,
     get_sunday_showings,
+    get_movie_thumbnails
 )
 from unittest.mock import MagicMock
 
@@ -341,4 +342,28 @@ class ContextProccessorsTestCase(TestCase):
         self.assertEqual(len(context['sunday_showings']), 1)
         self.assertIn(self.showing_sunday, context['sunday_showings'])
 
+    def test_get_movie_thumbnails(self):
+        movie_on = Movie.objects.create(
+            title = 'On Display',
+            description = 'This movie is being advertised',
+            publisher = 'Test Publisher',
+            adult_price = 15.00,
+            child_price = 10.00,
+            available = True,
+            on_display=True,
+        )
+        movie_off = Movie.objects.create(
+            title = 'Not On Display',
+            description = 'This movie is NOT being advertised',
+            publisher = 'Test Publisher',
+            adult_price = 15.00,
+            child_price = 10.00,
+            available = True,
+            on_display=False,
+        )
+
+        context = get_movie_thumbnails(request=None)
+
+        self.assertIn(movie_on, context['movies'])
+        self.assertNotIn(movie_off, context['movies'])
     

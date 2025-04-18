@@ -1,6 +1,13 @@
 {% extends 'base.html' %}
 
 {% block content %}
+
+<p class="page_route">
+    <a href="{%url 'home' %}">Home</a> /
+    <a href="{% url 'accounts:show_profile' user.profile.pk %}">Profile</a> /
+    <a href="{% url 'order_history' %}">Order History</a>
+</p>
+
 <div class="history_container mt-0 m-5 mb-0">
     <h2 class="text-center">Your Order History</h2>
     
