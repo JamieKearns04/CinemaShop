@@ -41,6 +41,7 @@
                 <div class="col-12" id="movie_title_detail">
                     <h3 class="movieTitle">{{ movie.title }}</h3>
 
+                    <p><strong>Director: </strong>{{ movie.director }}</p>
                     <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
                     <p><strong>Description: </strong>{{ movie.description }}</p>
 
@@ -49,14 +50,16 @@
                             <p><strong>Adult Price: </strong>€{{ movie.adult_price }}</p>
                             <p><strong>Child Price: </strong>€{{ movie.child_price }}</p>
                         </div>
-
                     </div>
+
+                    <br>
+                    <p>Please select a showing from the avaialble times.</p>
                 </div>
             </div>
         </div>
         <!--Showings filtered by the day they are on (using context processors)-->
         <div class="showings col-lg-4 col-md-6">
-            <h5 class="available_showings">Available Showings</h5>
+            <h4 class="available_showings">Available Showings</h4>
 
             <h5 class="day">Monday</h5>
             {% for showing in monday_showings %}

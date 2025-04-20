@@ -32,6 +32,10 @@
                     <h5><a class="movieTtitle" href="{{ movie.get_absolute_url }}">{{ movie.title }}</a></h5>
                 </div>
 
+                <div class="director mx-auto d-flex justify-content-center">
+                    <p><strong>Director: </strong>{{ movie.director }}</p>
+                </div>
+
                 <div class="publisher mx-auto d-flex justify-content-center">
                     <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
                 </div>

@@ -55,3 +55,7 @@
 .movie_image {
     box-shadow: 0.5rem 0.5rem 0.5rem 0.15rem rgba(220, 217, 217, 0.09);
 }
+
+.director p{
+    margin-bottom: 0;
+}

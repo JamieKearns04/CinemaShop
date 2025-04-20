@@ -20,9 +20,11 @@
     background-color: rgb(159, 156, 156);
     margin-left: 0.75rem;
     margin-right: 1.25rem;
+    margin-bottom: 0.6rem;
     border-radius: 1rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.1rem;
+    padding-top: 0.7rem;
+    padding-bottom: 0.09rem;
+    box-shadow: 0.3rem 0.3rem 0.3rem 0.1rem rgba(220, 217, 217, 0.09);
 }
 
 .showtime a {

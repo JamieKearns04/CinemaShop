@@ -27,7 +27,15 @@
             <div class="col-12" id="movie_title_detail">
                 <h3 class="movieTitle">{{ showing.movie.title }}</h3>
 
-                <p><strong>Publisher: </strong>{{ showing.movie.publisher }}</p>
+                <div class="row">
+                    <div class="col-6">
+                        <p><strong>Director: </strong>{{ showing.movie.director }}</p>
+                    </div>
+                    <div class="col-6">
+                        <p><strong>Publisher: </strong>{{ showing.movie.publisher }}</p>
+                    </div>
+                </div>
+                
                 <p><strong>Description: </strong>{{ showing.movie.description }}</p>
 
                 <div class="row pt-2">
@@ -37,9 +45,12 @@
                     </div>
                 </div>
 
-                <p><strong>Showing: </strong>{{ showing.time_string }}</p>
-                <p><strong>{{ showing.screen_no }}</strong></p>
-                <a href="{% url 'seat_selection' showing.id %}">Book Now</a>
+                <p><strong>Showing: </strong>{{ showing.time|date:"F j, Y, g:i a" }}</p><!--Formats the date to show the exact date and time-->
+                <p><strong>Screen Number: </strong>{{ showing.cinema_room }}</p>
+
+                <div class="book_now_btn col-6 mx-auto">
+                    <a class="btn btn-success w-100" href="{% url 'seat_selection' showing.id %}">Book Now</a>
+                </div>
             </div>
         </div>
     </div>
@@ -87,4 +98,6 @@
         </div>
     </div>
 </div>
+<br>
+<br>
 {% endblock content %}

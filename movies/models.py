@@ -15,6 +15,7 @@ class Movie(models.Model):
 
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
+    director = models.CharField(max_length=200)
     publisher = models.CharField(max_length=200)
     image = models.ImageField(upload_to='movie_images', blank=True)
     thumbnail = models.ImageField(upload_to='movie_thumbnails', blank=True)
