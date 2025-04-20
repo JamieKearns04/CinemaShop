@@ -10,6 +10,10 @@
     min-width: 100%;
 }
 
+.page_route {
+    margin-top: 0rem;
+}
+
 .page_route a{
     text-decoration: none;
     color: white;
@@ -19,4 +23,13 @@
     text-decoration: underline;
 }
 
-
+/* Voucher Marquee */
+#voucher_code {
+    background-color: rgb(253, 25, 25);
+    padding-top: 0.25rem;
+    padding-bottom: 0;
+    margin-bottom: -0.31rem;
+    color: #ffffff;
+    box-shadow: 0.5rem 0.5rem 0.5rem 0.15rem rgba(255, 255, 255, 0.119);
+    z-index: 5;
+}

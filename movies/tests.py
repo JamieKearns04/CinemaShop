@@ -343,6 +343,7 @@ class ContextProccessorsTestCase(TestCase):
         self.assertIn(self.showing_sunday, context['sunday_showings'])
 
     def test_get_movie_thumbnails(self):
+        # Creates a movie with the on_display attribute = True which means the movie is being advertised
         movie_on = Movie.objects.create(
             title = 'On Display',
             description = 'This movie is being advertised',
@@ -352,6 +353,8 @@ class ContextProccessorsTestCase(TestCase):
             available = True,
             on_display=True,
         )
+
+        # Creates a movie with the on_display attribute = False which means the movie is NOT being advertised
         movie_off = Movie.objects.create(
             title = 'Not On Display',
             description = 'This movie is NOT being advertised',
