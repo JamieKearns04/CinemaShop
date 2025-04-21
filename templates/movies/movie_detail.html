@@ -82,8 +82,7 @@
             {% for showing in tuesday_showings %}
             <div class="showtime row">
                 <div class="col-6">
-                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string
-                                }}</strong></a></p>
+                    <p><a href="{% url 'movie_showing' movie.pk showing.id %}"><strong>{{ showing.time_string }}</strong></a></p>
                 </div>
             </div>
 
