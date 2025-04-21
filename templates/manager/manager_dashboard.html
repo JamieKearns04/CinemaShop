@@ -45,7 +45,7 @@
                 <form method="POST">
                     {% csrf_token %}
                     {{ showing_form.as_p }}
-                    <button id="managerbtn" type="submit" name="create_showing" class="btn btn-primary w-100">Add Showing</button>
+                    <button id="managerbtn" type="submit" name="create_showing" class="btn btn-primary w-100 delete-btn">Add Showing</button>
                 </form>
             </div>
 
@@ -60,7 +60,7 @@
                                 <form method="POST" class="d-inline">
                                     {% csrf_token %}
                                     <input type="hidden" name="showing_id" value="{{ showing.id }}">
-                                    <button type="submit" name="delete_showing" class="btn btn-danger btn-sm">Delete</button>
+                                    <button type="submit" name="delete_showing" class="btn btn-danger btn-sm delete-btn">Delete</button>
                                 </form>
                             </div>
                         </li>
