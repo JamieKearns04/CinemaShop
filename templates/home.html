@@ -36,26 +36,47 @@
         </div>
     </div>
 
-    <div class="container-fluid">
+    <div class="container-fluid" style="padding-top: 4rem; padding-bottom: 2rem;">
         <div class="row justify-content-center">
             <div class="col-10">
-                <img src="{% static 'images/banner-cinema.jpg' %}" alt="Movie Image" class="banner">
+                <img src="{% static 'images/banner-cinema.jpg' %}" alt="Cinema Experience" class="banner">
             </div>
-            <div class="homepage_content col-7">
-                <h1 class="text-center my_title">Welcome To Our Cinema</h1>
-                <p class="homepage_text text-justify">
-                    Welcome to your favorite movie haven! Check into a multi-creative space-themed environment in the
-                    middle of the busiest area where we not only provide a movie-watching arena but an experience that
-                    keeps you coming back. We have 4 intimate screens across our cinema with a capacity of 60 seats
-                    showcasing our eclectic mix of films.
-                    Our special screenings, festivals, and retrospectives. Our loyal clientele loves our welcoming vibe,
-                    varied film offerings, and commitment to challenge the mainstream. If you're a film lover or just
-                    looking for a fun evening out, you'll find plenty to love here. Find out why our program is
-                    literally the best cinematic experience you will ever have. See you at the movies!
-                </p>
+            <div class="col-8 homepage_container" style="border: 2px solid #fff; padding: 2rem; border-radius: 1rem; text-align: center; margin-top: 3rem; margin-bottom: 2rem;">
+                
+                <div id="homepage_title" class="row w-100">
+                    <div class="col">
+                        <hr>
+                        <h1 class="my_title">Welcome to Our Cinema</h1>
+                        <hr>
+                    </div>
+                </div>
+    
+                <div class="homepage_content">
+                    <div class="row">
+                        <div class="col">
+                            <p class="homepage_text text-justify">
+                                Welcome to your favorite movie haven! <br><br>
+                                Step into a multi creative space themed environment in the middle of the busiest area where we provide not just a movie watching arena, but an experience that keeps you coming back. <br><br>
+    
+                                We have four intimate screens, each with a 60 seat capacity, showcasing a diverse selection of films. <br><br>
+                                From exclusive screenings and retrospectives to film festivals, we bring storytelling to life for every movie lover. <br><br>
+    
+                                Whether you're a film lover or just looking for a fun evening out, you'll find plenty to love here. <br><br>
+                                Discover why our program offers the best cinematic experience you’ll ever have. <br><br>
+    
+                                <strong>See you at the movies!</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+    
             </div>
         </div>
     </div>
+    
+    
+    
+    
 
 
 {% endblock content %}

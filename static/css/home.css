@@ -88,8 +88,7 @@
 }
 
 .homepage_content {
-    background-color: #adfcf9;
-    color: #000000;
+    color: #fbfdfd;
     margin-top: 1rem;
     margin-bottom: 1rem;
     padding: 1rem;
@@ -99,7 +98,6 @@
 }
 
 .homepage_text {
-    background-color: rgb(159, 156, 156);
     border-radius: 1rem;
     padding: 1rem;
 }
