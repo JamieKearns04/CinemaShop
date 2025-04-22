@@ -23,6 +23,7 @@ class MovieModelTest(TestCase):
         self.movie = Movie.objects.create(
             title = 'Harry Potter and the Half Blood Prince',
             description = 'Test Description',
+            director= 'Test Director',
             publisher = 'Warner Bros',
             adult_price = 15.00,
             child_price = 10.00,
@@ -36,20 +37,54 @@ class MovieModelTest(TestCase):
             movie = self.movie,
         )
 
+        self.user = get_user_model().objects.create_user(
+            username = 'unitestuser',
+            email = 'unitestuser@gmail.com',
+            password = 'unitestpassword',
+            age = 25,
+            date_of_birth = '2000-01-01'
+        )
+
     def test_movie_creation(self):
         self.assertEqual(self.movie.title, 'Harry Potter and the Half Blood Prince')
         self.assertEqual(self.movie.description, 'Test Description')
+        self.assertEqual(self.movie.director, 'Test Director')
         self.assertEqual(self.movie.publisher, 'Warner Bros')
         self.assertEqual(self.movie.adult_price, 15.00)
         self.assertEqual(self.movie.child_price, 10.00)
         self.assertTrue(self.movie.available)
 
+
     def test_movie_str_method(self):
         self.assertEqual(str(self.movie), 'Harry Potter and the Half Blood Prince')
+
 
     def test_movie_get_absolute_url(self):
         expected_url = reverse('movie_detail', args=[str(self.movie.id)])
         self.assertEqual(self.movie.get_absolute_url(), expected_url)
+
+
+    def test_average_rating_with_reviews(self):
+        Review.objects.create(movie=self.movie, rating=4.0, author=self.user)
+        Review.objects.create(movie=self.movie, rating=3.5, author=self.user)
+        Review.objects.create(movie=self.movie, rating=5.0, author=self.user)
+
+        average = self.movie.average_rating()
+        self.assertEqual(average, 4.2) # (4.0 + 3.5 + 5.0) / 3 = 4.16667 which gets rounded to 4.2
+
+
+    def test_average_rating_no_reviews(self):
+        average = self.movie.average_rating()
+        self.assertEqual(average, 0) # 0 should be returned as no reviews have been made 
+
+    
+    def test_average_rating_rounding(self):
+        Review.objects.create(movie=self.movie, rating=3.333, author=self.user)
+        Review.objects.create(movie=self.movie, rating=4.666, author=self.user)
+
+        average = self.movie.average_rating()
+        self.assertEqual(average, 4.0) # (3.333 + 4.666) / 2 = 4.0 after rounding
+
 
 
 class ShowingModelTest(TestCase):
@@ -214,7 +249,7 @@ class AddReviewViewTestCase(TestCase):
         })
         self.assertRedirects(response, '/accounts/login/?next=/movies/newreview/{}'.format(self.movie.pk))
 
-class ConsolesUrlsTestCase(TestCase):
+class MoviesUrlsTestCase(TestCase):
     def setUp(self):
         self.cinema_room = CinemaRoom.objects.create(name="Room 1", capacity=100)
         self.movie = Movie.objects.create(
