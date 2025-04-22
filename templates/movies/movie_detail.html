@@ -41,8 +41,15 @@
                 <div class="col-12" id="movie_title_detail">
                     <h3 class="movieTitle">{{ movie.title }}</h3>
 
-                    <p><strong>Director: </strong>{{ movie.director }}</p>
-                    <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
+                    <div class="row">
+                        <div class="col-6">
+                            <p><strong>Director: </strong>{{ movie.director }}</p>
+                        </div>
+                        <div class="col-6">
+                            <p><strong>Publisher: </strong>{{ movie.publisher }}</p>
+                        </div>
+                    </div>
+
                     <p><strong>Description: </strong>{{ movie.description }}</p>
 
                     <div class="row pt-2">
