@@ -25,14 +25,18 @@
   </tr>
 {% endif %}
 
-<p>Apply a voucher:</p>
-<form action="{% url 'vouchers:apply' %}" method="post">
-  {{ voucher_apply_form }}
-  <input type="text" name="code" id="voucher_code" placeholder="Enter code here">
-  <input type="submit" value="Apply">
+<div class="voucher-container" style="border: 2px solid #fff; padding: 1rem; border-radius: 1rem; text-align: center; max-width: 500px; margin: 2rem auto;">
+  <p style="font-size: 1.2rem; font-weight: bold;">Apply a Voucher</p>
+  <form action="{% url 'vouchers:apply' %}" method="post">
+      {% csrf_token %}
+      {{ voucher_apply_form }}
+      <input type="text" name="code" id="voucher_code" placeholder="Enter code here" style="width: 100%; padding: 0.7rem; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 1rem; background-color: white;">
+      <input type="submit" value="Apply" style="width: 100%; padding: 0.7rem; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1rem;">
+  </form>
+</div>
 
-  {% csrf_token %}
-</form>
+
+
 
 <form method="post" action="{% url 'process_booking' %}">
   {% csrf_token %}
