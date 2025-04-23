@@ -1,7 +1,5 @@
 {% extends 'base.html' %}
-
 {% block title %}Booking Cancelled{% endblock %}
-
 {% block content %}
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -16,7 +14,7 @@
                     
                     <div class="mt-4">
                         <a href="{% url 'home' %}" class="btn btn-primary">Return to Homepage</a>
-                        <a href="{% url 'movies:movie_list' %}" class="btn btn-outline-secondary ml-2">Browse Movies</a>
+                        <a href="{% url 'movie_list' %}" class="btn btn-outline-secondary ml-2">Browse Movies</a>
                     </div>
                 </div>
             </div>
