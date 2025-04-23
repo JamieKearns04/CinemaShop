@@ -76,7 +76,7 @@ class Showing(models.Model):
         return self.time_string
 
     def get_absolute_url(self):
-        return reverse('movie_showing', args=[str(self.id)])
+        return reverse('movie_showing', args=[str(self.movie.id), str(self.id)])
 
 
 class Review(models.Model):
@@ -102,5 +102,5 @@ class Review(models.Model):
         return self.review
 
     def get_absolute_url(self):
-        return reverse('movie_detail', args=[str(self.id)])
+        return reverse('movie_detail', args=[str(self.movie.id)])
 

@@ -114,6 +114,10 @@ class ShowingModelTest(TestCase):
     def test_showing_str_method(self):
         self.assertEqual(str(self.showing), '12:00')
 
+    def test_showing_get_absolute_url(self):
+        expected_url = reverse('movie_showing', args=[str(self.movie.id), str(self.showing.id)])
+        self.assertEqual(self.showing.get_absolute_url(), expected_url)
+
 
 class ReviewsModelTest(TestCase):
     def setUp(self):
@@ -148,6 +152,11 @@ class ReviewsModelTest(TestCase):
 
     def test_review_str_method(self):
         self.assertEqual(str(self.review), 'This is a test review')
+
+
+    def test_review_get_absolute_url(self):
+        expected_url = reverse('movie_detail', args=[str(self.movie.id)])
+        self.assertEqual(self.review.get_absolute_url(), expected_url)
     
 
 
