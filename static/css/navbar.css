@@ -116,7 +116,7 @@ nav li:first-child{
 
 @media(max-width: 815px){
     .sidebar{
-        display: flex;
+        display: none;
     }
 
     .hideOnMobile{
