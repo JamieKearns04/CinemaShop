@@ -15,7 +15,6 @@ class SearchViewTests(TestCase):
         )
 
     def test_search_view_status_code(self):
-        # Use 'search_app:searchResult' with the namespace
         response = self.client.get(reverse('search_app:searchResult'))
         self.assertEqual(response.status_code, 200)
 
@@ -24,11 +23,31 @@ class SearchViewTests(TestCase):
         self.assertTemplateUsed(response, 'search.html')
 
     def test_search_url_resolves(self):
-        url = reverse('search_app:searchResult')  # Matches the namespace and name
-        self.assertEqual(url, '/search/')  # Path should match the route in the main urls.py
+        url = reverse('search_app:searchResult')  
+        self.assertEqual(url, '/search/')  
 
     def test_search_view_context_data(self):
         response = self.client.get(reverse('search_app:searchResult') + '?q=Harry')
         self.assertEqual(response.status_code, 200)
         self.assertIn('movie_list', response.context)
-        self.assertEqual(len(response.context['movie_list']), 1)  # Only one movie matches "Harry"
+        self.assertEqual(len(response.context['movie_list']), 1)  
+
+    def test_filter_by_title(self):
+        response = self.client.get(reverse('search_app:searchResult') + '?title=Harry')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context['movie_list']), 1)  
+
+    def test_filter_by_publisher(self):
+        response = self.client.get(reverse('search_app:searchResult') + '?publisher=Warner Bros')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(len(response.context['movie_list']), 1)  
+
+    def test_filter_by_min_price(self):
+        response = self.client.get(reverse('search_app:searchResult') + '?min_price=12')
+        self.assertEqual(response.status_code, 200)
+        self.assertGreaterEqual(response.context['movie_list'][0].adult_price, 12)  
+
+    def test_filter_by_max_price(self):
+        response = self.client.get(reverse('search_app:searchResult') + '?max_price=15')
+        self.assertEqual(response.status_code, 200)
+        self.assertLessEqual(response.context['movie_list'][0].adult_price, 15)
