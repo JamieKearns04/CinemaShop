@@ -55,12 +55,31 @@
     margin-right: 10px;
 }
 
-.manager_container .list-group-item .flex-grow-1 {
-    flex-grow: 1;
-}
 
 .manager_container .list-group-item .d-flex {
     display: flex;
     align-items: center;
     gap: 8px;
+}
+
+@media (max-width: 400px) {
+    .manager_container .list-group-item {
+        display: block !important;
+      }
+      
+      .manager_container .list-group-item > .flex-grow-1 {
+        display: block;
+        text-align: center;
+        margin-bottom: 8px;
+      }
+      
+      .manager_container .list-group-item > .d-flex {
+        display: flex !important;
+        justify-content: space-between !important;
+        width: 100%;
+      }
+      
+      .manager_container .list-group-item .badge {
+        margin-right: 0 !important;
+      }
 }
