@@ -1,11 +1,9 @@
 function validateSeatSelection(event) {
-    const selectedSeats = document.querySelectorAll('.seat.selected'); 
+    const selectedSeats = document.querySelectorAll('input[name="seats"]:checked');
     if (selectedSeats.length < 1) {
-      alert('Please select at least a seat before proceeding to checkout.');
-      event.preventDefault();
-      return false;
+        alert('Please select at least one seat before proceeding to checkout.');
+        event.preventDefault();
+        return false;
     }
-    return true;
-  }
-
-    
+    document.forms[0].submit();
+}
