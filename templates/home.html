@@ -15,11 +15,13 @@
     <div class="slider">
         <div class="list">
             {% for movie in movies %}
-                <div class="item">
-                    <a href="{{ movie.get_absolute_url }}">
-                        <img class="thumbnail" src="{{ movie.thumbnail_cover.url }}" alt="{{ movie.title }}">
-                    </a>
-                </div>
+                {% if movie.thumbnail_cover %}
+                    <div class="item">
+                        <a href="{{ movie.get_absolute_url }}">
+                            <img class="thumbnail" src="{{ movie.thumbnail_cover.url }}" alt="{{ movie.title }}">
+                        </a>
+                    </div>
+                {% endif %}
             {% endfor %}
         </div>
 
