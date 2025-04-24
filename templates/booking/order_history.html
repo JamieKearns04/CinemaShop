@@ -22,10 +22,7 @@
                     <p class="mb-1">
                         Screen: {{ booking.showing.cinema_room.name }}<br>
                         Time: {{ booking.showing.time|date:"j F, Y, g:i a" }}<br>
-                        Status: <span class="badge 
-                            {% if booking.status == 'paid' %}bg-success
-                            {% elif booking.status == 'canceled' %}bg-danger
-                            {% else %}bg-warning{% endif %}">
+                        Status: <span class="badge bg-success">
                             {{ booking.get_status_display }}
                         </span>
                     </p>

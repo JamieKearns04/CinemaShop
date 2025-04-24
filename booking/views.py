@@ -111,7 +111,7 @@ def process_booking(request):
             user=request.user,
             showing=showing,
             stripe_payment_id=session.id,
-            status='pending',
+            status='success',
             voucher=voucher,
             discount=discount
         )

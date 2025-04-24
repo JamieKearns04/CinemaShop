@@ -14,10 +14,7 @@
                 <strong>Screen:</strong> {{ booking.showing.cinema_room.name }}<br>
                 <strong>Time:</strong> {{ booking.showing.time|date:"j F, Y, g:i a" }}<br>
                 <strong>Status:</strong> 
-                <span class="badge 
-                    {% if booking.status == 'paid' %}bg-success
-                    {% elif booking.status == 'canceled' %}bg-danger
-                    {% else %}bg-warning{% endif %}">
+                <span class="badge bg-success">
                     {{ booking.get_status_display }}
                 </span>
             </p>
@@ -51,7 +48,7 @@
                 <tfoot>
                     <tr>
                         <th colspan="2">Total</th>
-                        <th>€{{ total }}</th>
+                        <th>€{{ final_total }}</th>
                         <th></th>
                     </tr>
                 </tfoot>
