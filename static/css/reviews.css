@@ -53,3 +53,7 @@ label:hover ~ input:checked ~ label {
     margin-right: 0.5rem;
     margin-top: 1rem;
 }
+
+.reviewAuthor {
+    margin-bottom: 1rem;
+}
