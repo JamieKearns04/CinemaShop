@@ -1,0 +1,284 @@
+[
+    {
+        "model": "accounts.customuser",
+        "pk": 1,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$IGrQFdCX89tUioKnEutvAb$Qw+Azun5is/fRRVBrX8xrNGW0nssAD5M3/zm7TihJzQ=",
+            "last_login": "2025-04-24T17:56:25.227Z",
+            "is_superuser": true,
+            "username": "ozzy",
+            "first_name": "",
+            "last_name": "",
+            "email": "x00207716@mytudublin.ie",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-03-04T00:55:08Z",
+            "age": null,
+            "date_of_birth": null,
+            "groups": [
+                1,
+                2
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 2,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$1Jg0gseuHz7tI0pNkspNqr$wNcePnLiMDNn/3zKpgBgyQju2FHRQkzvYkfewjnuJWw=",
+            "last_login": "2025-03-09T18:54:19.093Z",
+            "is_superuser": false,
+            "username": "testuser1",
+            "first_name": "",
+            "last_name": "",
+            "email": "testuser12@gmail.com",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2025-03-09T18:54:17.745Z",
+            "age": 20,
+            "date_of_birth": "2004-02-20",
+            "groups": [
+                1
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 3,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$4VIEbUtrFNu0LtHXOTsKpd$vIugCjZ1ZpyA0VxHeJw141l3wq4jEoX7sT4nXSvFnq8=",
+            "last_login": "2025-03-11T10:00:57.285Z",
+            "is_superuser": false,
+            "username": "testuser1234",
+            "first_name": "",
+            "last_name": "",
+            "email": "x00@mytudublin.ie",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2025-03-11T10:00:55.898Z",
+            "age": 20,
+            "date_of_birth": "2004-10-02",
+            "groups": [
+                1
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 4,
+        "fields": {
+            "password": "pbkdf2_sha256$1000000$kN8WUsV0uG9ckbOk8Jn6HN$Q44cles4/h5IuCD0UQrS3nJ14xVDOEi5DmB0ptmLLg8=",
+            "last_login": "2025-04-24T13:43:43.934Z",
+            "is_superuser": true,
+            "username": "jamie",
+            "first_name": "",
+            "last_name": "",
+            "email": "jamierkearns2004@gmail.com",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-03-11T10:06:26Z",
+            "age": null,
+            "date_of_birth": null,
+            "groups": [
+                1,
+                2
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 5,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$I1NzbhgFJUnX6gjpMwepcq$OjoxHbxXkScRj1qCtATJV15pqsk0BcwalrlB8EW0jwc=",
+            "last_login": "2025-03-18T11:27:17.425Z",
+            "is_superuser": false,
+            "username": "user",
+            "first_name": "",
+            "last_name": "",
+            "email": "user@gmail.com",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2025-03-18T11:27:16.728Z",
+            "age": 20,
+            "date_of_birth": "2005-01-26",
+            "groups": [
+                1
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 6,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$WiLMo0aPFb4bUMo0meiihX$Z7DNCHMhsikKtqz5x5dGGzjGBnx5ERzoPfET9ZbFUXM=",
+            "last_login": "2025-04-15T22:31:41.401Z",
+            "is_superuser": true,
+            "username": "Ameer",
+            "first_name": "",
+            "last_name": "",
+            "email": "aaaaa@gmail.com",
+            "is_staff": true,
+            "is_active": true,
+            "date_joined": "2025-04-15T22:31:27.871Z",
+            "age": null,
+            "date_of_birth": null,
+            "groups": [],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 7,
+        "fields": {
+            "password": "pbkdf2_sha256$1000000$zSdUFL3agkqfqVs9qUiFOc$jHXBfNn2Lnl75deYFXvkSFf8Gt9SxstNZWvWF4XSZFs=",
+            "last_login": "2025-04-18T12:19:43.287Z",
+            "is_superuser": false,
+            "username": "guest",
+            "first_name": "",
+            "last_name": "",
+            "email": "guest@gmail.com",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2025-04-18T12:19:41.963Z",
+            "age": 20,
+            "date_of_birth": "2004-10-10",
+            "groups": [
+                1
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 8,
+        "fields": {
+            "password": "pbkdf2_sha256$870000$sRyQkSi9vLzGl0wgPXEXjH$X7SEuelMGIny7W0ahWqJtLPYsRT4+26kgdp4iEVy9W4=",
+            "last_login": "2025-04-21T15:00:23.948Z",
+            "is_superuser": false,
+            "username": "max",
+            "first_name": "",
+            "last_name": "",
+            "email": "aaaaaaaaaaaa@gmail.com",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2025-04-21T15:00:22.639Z",
+            "age": 24,
+            "date_of_birth": "2001-01-01",
+            "groups": [
+                1
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.customuser",
+        "pk": 9,
+        "fields": {
+            "password": "pbkdf2_sha256$1000000$c47p3JBextBgHuDpCDQUqi$5Jp1sOZJPqxFixqksB8l5UprbaEKMjVmL76jkZKYp5A=",
+            "last_login": "2025-04-22T12:39:18.102Z",
+            "is_superuser": false,
+            "username": "DaveKelly123",
+            "first_name": "",
+            "last_name": "",
+            "email": "davekelly123@gmail.com",
+            "is_staff": false,
+            "is_active": true,
+            "date_joined": "2025-04-22T12:39:16.775Z",
+            "age": 20,
+            "date_of_birth": "2004-10-02",
+            "groups": [
+                1
+            ],
+            "user_permissions": []
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 1,
+        "fields": {
+            "user": 1,
+            "email": "x00207716@mytudublin.ie",
+            "fav_movie": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa",
+            "f_name": "first",
+            "l_name": "ozzy",
+            "gender": "O"
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 2,
+        "fields": {
+            "user": 3,
+            "email": null,
+            "fav_movie": null,
+            "f_name": "Jamie",
+            "l_name": "Kearns",
+            "gender": "M"
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 3,
+        "fields": {
+            "user": 4,
+            "email": "jamierkearns@gmail.com",
+            "fav_movie": null,
+            "f_name": "Jamie",
+            "l_name": "Kearns",
+            "gender": "M"
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 4,
+        "fields": {
+            "user": 5,
+            "email": null,
+            "fav_movie": null,
+            "f_name": "Jamie",
+            "l_name": "Kearns",
+            "gender": "M"
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 5,
+        "fields": {
+            "user": 7,
+            "email": null,
+            "fav_movie": null,
+            "f_name": "Jamie",
+            "l_name": "Kearns",
+            "gender": "M"
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 6,
+        "fields": {
+            "user": 8,
+            "email": null,
+            "fav_movie": "567604a5-9580-4681-8dd2-d0dabf22643d",
+            "f_name": "max",
+            "l_name": null,
+            "gender": "M"
+        }
+    },
+    {
+        "model": "accounts.profile",
+        "pk": 7,
+        "fields": {
+            "user": 9,
+            "email": null,
+            "fav_movie": "72949aaa-ba05-469b-96a8-67828ce2fb61",
+            "f_name": "Dave",
+            "l_name": "Kelly",
+            "gender": "M"
+        }
+    }
+]

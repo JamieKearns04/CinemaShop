@@ -1,0 +1,13 @@
+[
+    {
+        "model": "vouchers.voucher",
+        "pk": 1,
+        "fields": {
+            "code": "LAUNCH20",
+            "valid_from": "2025-04-15T22:32:29Z",
+            "valid_to": "2025-10-15T22:32:41Z",
+            "discount": 20,
+            "active": true
+        }
+    }
+]

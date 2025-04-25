@@ -1,0 +1,2983 @@
+[
+    {
+        "model": "booking.cinemaroom",
+        "pk": 6,
+        "fields": {
+            "name": "Room 1",
+            "capacity": 40
+        }
+    },
+    {
+        "model": "booking.cinemaroom",
+        "pk": 7,
+        "fields": {
+            "name": "Room 2",
+            "capacity": 60
+        }
+    },
+    {
+        "model": "booking.cinemaroom",
+        "pk": 8,
+        "fields": {
+            "name": "Room 3",
+            "capacity": 80
+        }
+    },
+    {
+        "model": "booking.cinemaroom",
+        "pk": 9,
+        "fields": {
+            "name": "Room 4",
+            "capacity": 100
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 41,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A1",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 42,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A2",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 43,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A3",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 44,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A4",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 45,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 46,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A6",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 47,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A7",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 48,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 49,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 50,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "A10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 51,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 52,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 53,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 54,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 55,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 56,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B6",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 57,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B7",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 58,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 59,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 60,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "B10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 61,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C1",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 62,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C2",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 63,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C3",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 64,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 65,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 66,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C6",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 67,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 68,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 69,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 70,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "C10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 71,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 72,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 73,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D3",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 74,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D4",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 75,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 76,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 77,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 78,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 79,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 80,
+        "fields": {
+            "cinema_room": 6,
+            "seat_number": "D10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 81,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A1",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 82,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A2",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 83,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A3",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 84,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A4",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 85,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 86,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 87,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 88,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 89,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 90,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "A10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 91,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 92,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 93,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 94,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 95,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 96,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 97,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 98,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 99,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 100,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "B10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 101,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 102,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 103,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 104,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 105,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 106,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 107,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 108,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 109,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 110,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "C10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 111,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 112,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 113,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 114,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 115,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 116,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 117,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 118,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 119,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 120,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "D10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 121,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 122,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 123,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 124,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 125,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 126,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 127,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 128,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 129,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 130,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "E10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 131,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 132,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 133,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 134,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 135,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 136,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 137,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 138,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 139,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 140,
+        "fields": {
+            "cinema_room": 7,
+            "seat_number": "F10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 141,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A1",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 142,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A2",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 143,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 144,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 145,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 146,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A6",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 147,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A7",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 148,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 149,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 150,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "A10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 151,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 152,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 153,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 154,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 155,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 156,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 157,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 158,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 159,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 160,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "B10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 161,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 162,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 163,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 164,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C4",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 165,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 166,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 167,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 168,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 169,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 170,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "C10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 171,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 172,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 173,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 174,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D4",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 175,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 176,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D6",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 177,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 178,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 179,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 180,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "D10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 181,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 182,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 183,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 184,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 185,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 186,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E6",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 187,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 188,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 189,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 190,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "E10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 191,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 192,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 193,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 194,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 195,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 196,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 197,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 198,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 199,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 200,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "F10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 201,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 202,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 203,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 204,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 205,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G5",
+            "is_booked": true
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 206,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 207,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 208,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 209,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 210,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "G10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 211,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 212,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 213,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 214,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 215,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 216,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 217,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 218,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 219,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 220,
+        "fields": {
+            "cinema_room": 8,
+            "seat_number": "H10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 221,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 222,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 223,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 224,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 225,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 226,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 227,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 228,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 229,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 230,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "A10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 231,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 232,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 233,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 234,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 235,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 236,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 237,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 238,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 239,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 240,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "B10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 241,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 242,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 243,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 244,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 245,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 246,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 247,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 248,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 249,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 250,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "C10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 251,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 252,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 253,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 254,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 255,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 256,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 257,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 258,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 259,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 260,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "D10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 261,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 262,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 263,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 264,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 265,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 266,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 267,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 268,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 269,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 270,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "E10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 271,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 272,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 273,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 274,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 275,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 276,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 277,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 278,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 279,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 280,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "F10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 281,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 282,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 283,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 284,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 285,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 286,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 287,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 288,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 289,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 290,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "G10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 291,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 292,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 293,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 294,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 295,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 296,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 297,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 298,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 299,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 300,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "H10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 301,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 302,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 303,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 304,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 305,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 306,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 307,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 308,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 309,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 310,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "I10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 311,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J1",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 312,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J2",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 313,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J3",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 314,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J4",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 315,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J5",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 316,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J6",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 317,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J7",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 318,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J8",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 319,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J9",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.seat",
+        "pk": 320,
+        "fields": {
+            "cinema_room": 9,
+            "seat_number": "J10",
+            "is_booked": false
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 35,
+        "fields": {
+            "user": 1,
+            "showing": 40,
+            "stripe_payment_id": "cs_test_a1G1C85yIBVa460XD3fd19ZcXrIwqkyTgKrnTPtinKSPGCmYQvx4Kj6Y7F",
+            "status": "pending",
+            "created_at": "2025-04-23T14:04:05.720Z",
+            "voucher": null,
+            "discount": 0
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 36,
+        "fields": {
+            "user": 1,
+            "showing": 38,
+            "stripe_payment_id": "cs_test_a1qzSE4YIvVope12k0I9ZcwJwhZc3DxueYdhKz4YAH4kn56pm3qEGlZyxx",
+            "status": "pending",
+            "created_at": "2025-04-24T14:16:01.468Z",
+            "voucher": null,
+            "discount": 0
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 37,
+        "fields": {
+            "user": 1,
+            "showing": 38,
+            "stripe_payment_id": "cs_test_a11BaNr0jDPYQ2f57LpiFzxYdWq19pP0IR3wVKHG2UyWU5hPI0qIvpczRP",
+            "status": "pending",
+            "created_at": "2025-04-24T14:16:40.709Z",
+            "voucher": 1,
+            "discount": 8
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 38,
+        "fields": {
+            "user": 1,
+            "showing": 52,
+            "stripe_payment_id": "cs_test_a1VXVxOADkfzAl1qAQUgsNBrPKAtw64AMbfWGIWOeKNmzwM9zsafJsK42n",
+            "status": "pending",
+            "created_at": "2025-04-24T15:58:34.338Z",
+            "voucher": 1,
+            "discount": 6
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 39,
+        "fields": {
+            "user": 1,
+            "showing": 23,
+            "stripe_payment_id": "cs_test_a10ukvrlHaPJPHmznICQw9UdXs1P5l8N0VrOqOnszQAAzpOM2f8273aar8",
+            "status": "pending",
+            "created_at": "2025-04-24T16:01:03.577Z",
+            "voucher": 1,
+            "discount": 3
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 40,
+        "fields": {
+            "user": 1,
+            "showing": 23,
+            "stripe_payment_id": "cs_test_a1NwrIV64bZ0M6lSiPRnvKeZAlTOzhB53qd7NjSBybdvS4vE65g9VKLJ7T",
+            "status": "pending",
+            "created_at": "2025-04-24T16:02:28.966Z",
+            "voucher": 1,
+            "discount": 6
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 41,
+        "fields": {
+            "user": 1,
+            "showing": 89,
+            "stripe_payment_id": "cs_test_a1YJOxbK9gzuoiGadhlprduM0z0QW3NtsCqOY78QlGKrfN6BAsVg3Kjqjg",
+            "status": "pending",
+            "created_at": "2025-04-24T17:29:19.866Z",
+            "voucher": 1,
+            "discount": 8
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 42,
+        "fields": {
+            "user": 1,
+            "showing": 89,
+            "stripe_payment_id": "cs_test_a1u4zhxGpblysrug2iPyZbCn8g8ECZpSITfM9alofdQq5MUjAF4VCE5zme",
+            "status": "pending",
+            "created_at": "2025-04-24T17:32:38.720Z",
+            "voucher": 1,
+            "discount": 8
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 43,
+        "fields": {
+            "user": 1,
+            "showing": 89,
+            "stripe_payment_id": "cs_test_a1zpNCPvQHOg5Y0DcShLFAZe6T7xbfP3EH1JLy5xm0MaW0eq0ndyoJvwQj",
+            "status": "pending",
+            "created_at": "2025-04-24T17:36:15.442Z",
+            "voucher": 1,
+            "discount": 8
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 44,
+        "fields": {
+            "user": 1,
+            "showing": 57,
+            "stripe_payment_id": "cs_test_a1TmVlADHqhaTphHnm1mMcOCKTWN0yqPLEFmGfHMgKlknt21OFagul7Z7B",
+            "status": "success",
+            "created_at": "2025-04-24T18:03:00.833Z",
+            "voucher": 1,
+            "discount": 8
+        }
+    },
+    {
+        "model": "booking.booking",
+        "pk": 45,
+        "fields": {
+            "user": 4,
+            "showing": 42,
+            "stripe_payment_id": "cs_test_a1BmvMWgOrwFSKfoFiB6jkNbHlot45LW17wHCxazPRq6xhzzCQGtH0mNJa",
+            "status": "success",
+            "created_at": "2025-04-24T23:09:34.903Z",
+            "voucher": null,
+            "discount": 0
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 29,
+        "fields": {
+            "booking": 35,
+            "seat": 141,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/854c52d9-7510-45ee-bd2a-37bd8eaa5f6b.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 30,
+        "fields": {
+            "booking": 35,
+            "seat": 142,
+            "ticket_type": "child",
+            "price": "10.00",
+            "qr_code": "tickets/qr_codes/96220558-fca3-40d5-95dc-dab412c55216.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 31,
+        "fields": {
+            "booking": 36,
+            "seat": 41,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/d430a481-1842-483b-824f-1ca5f86c194c.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 32,
+        "fields": {
+            "booking": 36,
+            "seat": 42,
+            "ticket_type": "child",
+            "price": "10.00",
+            "qr_code": "tickets/qr_codes/7c8f7352-20c5-436c-a5c3-5bffd4000340.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 33,
+        "fields": {
+            "booking": 36,
+            "seat": 43,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/e0a55b8f-5452-49fd-8145-58d41cb6116c.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 34,
+        "fields": {
+            "booking": 37,
+            "seat": 44,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/6c2444fb-fa3b-4a60-85d8-ca2868c14517.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 35,
+        "fields": {
+            "booking": 37,
+            "seat": 45,
+            "ticket_type": "child",
+            "price": "10.00",
+            "qr_code": "tickets/qr_codes/771089d0-6974-4d39-9d6b-eb009ec7aec8.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 36,
+        "fields": {
+            "booking": 37,
+            "seat": 46,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/a9a38d6d-3aa8-4028-a359-410dec81f079.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 37,
+        "fields": {
+            "booking": 38,
+            "seat": 81,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/7842f7b9-3ddb-4d93-8b9c-3e9499a315b7.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 38,
+        "fields": {
+            "booking": 38,
+            "seat": 82,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/204e63e9-7deb-4149-8c50-3dae64108a25.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 39,
+        "fields": {
+            "booking": 39,
+            "seat": 83,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/97baf163-448d-4418-ad10-c6f4fbec7f82.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 40,
+        "fields": {
+            "booking": 40,
+            "seat": 84,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/6f6482fb-7f1e-4ccc-89f2-752a52bc3c16.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 41,
+        "fields": {
+            "booking": 40,
+            "seat": 85,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/e2ffb6ea-d3be-42f8-8a05-72a867ef9971.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 42,
+        "fields": {
+            "booking": 41,
+            "seat": 146,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/b61a3509-12a6-478b-96c5-26c1af830095.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 43,
+        "fields": {
+            "booking": 41,
+            "seat": 147,
+            "ticket_type": "child",
+            "price": "10.00",
+            "qr_code": "tickets/qr_codes/83a41792-64af-43a7-ae43-2cafe8eed619.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 44,
+        "fields": {
+            "booking": 41,
+            "seat": 155,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/4bb4e6c8-7592-4d61-96be-1dfb34e1635c.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 45,
+        "fields": {
+            "booking": 42,
+            "seat": 164,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/f12ad5b0-6e1f-41bd-b976-d5a4f5dc66a7.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 46,
+        "fields": {
+            "booking": 42,
+            "seat": 165,
+            "ticket_type": "child",
+            "price": "10.00",
+            "qr_code": "tickets/qr_codes/3d84f2ae-1564-475d-ab25-480ab8468fee.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 47,
+        "fields": {
+            "booking": 42,
+            "seat": 174,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/d8aaa752-7791-4c72-8306-2382725c43d3.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 48,
+        "fields": {
+            "booking": 43,
+            "seat": 185,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/bfc212bc-3610-44b8-a93b-a5801fe58db3.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 49,
+        "fields": {
+            "booking": 43,
+            "seat": 186,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/98d06755-aa84-4927-9041-a76b8db54bc8.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 50,
+        "fields": {
+            "booking": 43,
+            "seat": 195,
+            "ticket_type": "child",
+            "price": "10.00",
+            "qr_code": "tickets/qr_codes/8772cdc3-b53d-4b2b-a74b-782409cbacd9.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 51,
+        "fields": {
+            "booking": 44,
+            "seat": 175,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/a0db3b90-abdc-42cb-a622-052bcb873d61.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 52,
+        "fields": {
+            "booking": 44,
+            "seat": 176,
+            "ticket_type": "child",
+            "price": "10.00",
+            "qr_code": "tickets/qr_codes/fc0eab58-4de8-46ae-a74e-7e68726c281c.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 53,
+        "fields": {
+            "booking": 44,
+            "seat": 205,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/1da23f5b-8268-4c3a-8669-8c76be19eedb.png"
+        }
+    },
+    {
+        "model": "booking.ticket",
+        "pk": 54,
+        "fields": {
+            "booking": 45,
+            "seat": 47,
+            "ticket_type": "adult",
+            "price": "15.00",
+            "qr_code": "tickets/qr_codes/72849077-a40a-470b-9f36-7a8141c1ced8.png"
+        }
+    }
+]

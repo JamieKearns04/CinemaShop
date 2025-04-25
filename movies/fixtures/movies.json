@@ -1,0 +1,1460 @@
+[
+    {
+        "model": "movies.movie",
+        "pk": "0312abb0-fdb3-46af-8d78-2239265ec5fd",
+        "fields": {
+            "title": "Top Gun: Maverick",
+            "description": "The story involves Maverick confronting his past while training a group of younger Top Gun graduates, including the son of his deceased best friend, for a dangerous mission.",
+            "director": "Joseph Kosinski",
+            "publisher": "Paramount Pictures",
+            "image": "movie_images/images_3.jpg",
+            "thumbnail": "movie_thumbnails/topgun_mavrick_thumbnail.png",
+            "on_display": true,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T13:56:24.607Z",
+            "updated": "2025-04-23T10:54:49.399Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "28d43942-3cad-4a2f-9d60-fb26e49a83fe",
+        "fields": {
+            "title": "Interstellar",
+            "description": "When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot, Joseph Cooper, is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans.",
+            "director": "Christopher Nolan",
+            "publisher": "Paramount Pictures",
+            "image": "movie_images/new_1.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:04:24.986Z",
+            "updated": "2025-04-21T13:49:19.167Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa",
+        "fields": {
+            "title": "Good Will Hunting",
+            "description": "Will Hunting, a janitor at MIT, has a gift for mathematics, but needs help from a psychologist to find direction in his life.",
+            "director": "Gus Van Sant",
+            "publisher": "Matt Damon",
+            "image": "movie_images/image_16.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:22:37.006Z",
+            "updated": "2025-04-20T14:22:37.006Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "54a1f1ed-45a7-45fd-b631-cea222b5b681",
+        "fields": {
+            "title": "The Siege of Jadotville",
+            "description": "Irish Commandant Pat Quinlan leads a stand off with troops against French and Belgian Mercenaries in the Congo during the early 1960s.",
+            "director": "Richie Smyth",
+            "publisher": "Blackstone Publishing",
+            "image": "movie_images/new2.webp",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:20:56.144Z",
+            "updated": "2025-04-21T13:51:40.212Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "567604a5-9580-4681-8dd2-d0dabf22643d",
+        "fields": {
+            "title": "Oppenheimer",
+            "description": "A dramatization of the life story of J. Robert Oppenheimer, the physicist who had a large hand in the development of the atomic bombs that brought an end to World War II.",
+            "director": "Christopher Nolan",
+            "publisher": "Universal Pictures",
+            "image": "movie_images/images_8.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:07:36.595Z",
+            "updated": "2025-04-23T10:54:31.584Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "5dbd53b9-901f-4985-bcf5-f786c8ff1c3b",
+        "fields": {
+            "title": "Deadpool & Wolverine",
+            "description": "Deadpool is offered a place in the Marvel Cinematic Universe by the Time Variance Authority, but instead recruits a variant of Wolverine to save his universe from extinction.",
+            "director": "Shawn Levy",
+            "publisher": "Marvel Studios",
+            "image": "movie_images/image12.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:16:24.711Z",
+            "updated": "2025-04-20T14:16:24.711Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "72949aaa-ba05-469b-96a8-67828ce2fb61",
+        "fields": {
+            "title": "Fight Club",
+            "description": "An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.",
+            "director": "David Fincher",
+            "publisher": "W. W. Norton",
+            "image": "movie_images/image_14.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:19:17.392Z",
+            "updated": "2025-04-20T14:19:17.392Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "750d718f-8796-468e-87f8-77da0db1d18a",
+        "fields": {
+            "title": "Spider-Man: No Way Home",
+            "description": "With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear.",
+            "director": "Jon Watts",
+            "publisher": "Titan Comics",
+            "image": "movie_images/images_4.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T13:58:15.408Z",
+            "updated": "2025-04-20T13:58:15.408Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "7f6db344-9438-49b8-93bf-608246cf1307",
+        "fields": {
+            "title": "Avatar",
+            "description": "A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.",
+            "director": "James Cameron",
+            "publisher": "Lightstorm Entertainment",
+            "image": "movie_images/image10.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:13:17.576Z",
+            "updated": "2025-04-20T14:13:17.576Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "81643fde-dee4-4ee9-a829-386c9710fd3e",
+        "fields": {
+            "title": "Harry Potter and the Half-Blood Prince",
+            "description": "As Harry Potter begins his sixth year at Hogwarts, he discovers an old book marked as \"the property of the Half-Blood Prince\" and begins to learn more about Lord Voldemort's dark past.",
+            "director": "David Yates",
+            "publisher": "Warner Brothers",
+            "image": "movie_images/new8.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T13:54:29.478Z",
+            "updated": "2025-04-23T10:42:06.073Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45",
+        "fields": {
+            "title": "A Minecraft Movie",
+            "description": "Four misfits are suddenly pulled through a mysterious portal into a bizarre cubic wonderland that thrives on imagination. To get back home they'll have to master this world while embarking on a quest with an unexpected expert crafter.",
+            "director": "Jared Hess",
+            "publisher": "Warner Brothers",
+            "image": "movie_images/images_6.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:01:55.906Z",
+            "updated": "2025-04-23T10:46:18.620Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "88e625c1-1ac9-41ca-a29b-4dad4c31154a",
+        "fields": {
+            "title": "Harry Potter and the Goblet of Fire",
+            "description": "Harry Potter finds himself competing in a hazardous tournament between rival schools of magic, but he is distracted by recurring nightmares.",
+            "director": "Mike Newell",
+            "publisher": "Warner Brothers",
+            "image": "movie_images/new3.jpg",
+            "thumbnail": "movie_thumbnails/goblet_of_fire_thumbnail.png",
+            "on_display": true,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T13:51:01.262Z",
+            "updated": "2025-04-23T10:42:11.992Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "aa85824e-648c-4228-9a9d-dfc0723e8c57",
+        "fields": {
+            "title": "Harry Potter and the Order of the Phoenix",
+            "description": "With their warning about Lord Voldemort's return scoffed at, Harry and Dumbledore are targeted by the Wizard authorities as an authoritarian bureaucrat slowly seizes power at Hogwarts.",
+            "director": "David Yates",
+            "publisher": "Warner Brothers",
+            "image": "movie_images/new9.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-21T12:06:44.517Z",
+            "updated": "2025-04-21T14:06:44.656Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "caa23988-db31-41b8-a3a1-b552d49ddba8",
+        "fields": {
+            "title": "The Dark Knight",
+            "description": "When a menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman, James Gordon and Harvey Dent must work together to put an end to the madness.",
+            "director": "Christopher Nolan",
+            "publisher": "Warner Bros",
+            "image": "movie_images/image13.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:17:53.404Z",
+            "updated": "2025-04-20T14:17:53.404Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "d5e0166b-ccda-40ea-abcb-1ea8bba47fdf",
+        "fields": {
+            "title": "Avatar: The Way of Water",
+            "description": "Jake Sully lives with his newfound family formed on the extrasolar moon Pandora. Once a familiar threat returns to finish what was previously started, Jake must work with Neytiri and the army of the Na'vi race to protect their home.",
+            "director": "James Cameron",
+            "publisher": "20th Century Studios",
+            "image": "movie_images/image11.jpg",
+            "thumbnail": "movie_thumbnails/avatar_way_of_water_thumbnail.png",
+            "on_display": true,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:14:56.021Z",
+            "updated": "2025-04-23T10:41:40.674Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "eb475dff-8885-439a-a061-e697e862fa37",
+        "fields": {
+            "title": "The Shawshank Redemption",
+            "description": "A banker convicted of uxoricide forms a friendship over a quarter century with a hardened convict, while maintaining his innocence and trying to remain hopeful through simple compassion.",
+            "director": "Frank Darabont",
+            "publisher": "Simon & Schuster",
+            "image": "movie_images/new7.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:00:15.711Z",
+            "updated": "2025-04-21T14:01:39.840Z"
+        }
+    },
+    {
+        "model": "movies.movie",
+        "pk": "ee49f9e2-5460-4172-a1fc-9840b304535d",
+        "fields": {
+            "title": "Inception",
+            "description": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O., but his tragic past may doom the project and his team to disaster.",
+            "director": "Christopher Nolan",
+            "publisher": "Warner Brothers",
+            "image": "movie_images/image_9.jpg",
+            "thumbnail": "",
+            "on_display": false,
+            "adult_price": "15.00",
+            "child_price": "10.00",
+            "available": true,
+            "created": "2025-04-20T14:11:01.248Z",
+            "updated": "2025-04-23T10:42:29.846Z"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 9,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Monday",
+            "time": "2025-05-05T11:00:00Z",
+            "cinema_room": 6,
+            "movie": "0312abb0-fdb3-46af-8d78-2239265ec5fd"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 10,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Monday",
+            "time": "2025-05-05T11:00:00Z",
+            "cinema_room": 7,
+            "movie": "88e625c1-1ac9-41ca-a29b-4dad4c31154a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 11,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Monday",
+            "time": "2025-05-05T11:00:00Z",
+            "cinema_room": 8,
+            "movie": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 12,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Monday",
+            "time": "2025-05-05T11:00:00Z",
+            "cinema_room": 9,
+            "movie": "28d43942-3cad-4a2f-9d60-fb26e49a83fe"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 13,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Monday",
+            "time": "2025-05-05T14:00:00Z",
+            "cinema_room": 6,
+            "movie": "7f6db344-9438-49b8-93bf-608246cf1307"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 14,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Monday",
+            "time": "2025-05-05T14:00:00Z",
+            "cinema_room": 7,
+            "movie": "750d718f-8796-468e-87f8-77da0db1d18a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 15,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Monday",
+            "time": "2025-05-05T14:00:00Z",
+            "cinema_room": 8,
+            "movie": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 16,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Monday",
+            "time": "2025-05-05T14:00:00Z",
+            "cinema_room": 9,
+            "movie": "567604a5-9580-4681-8dd2-d0dabf22643d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 17,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Monday",
+            "time": "2025-05-05T17:00:00Z",
+            "cinema_room": 6,
+            "movie": "5dbd53b9-901f-4985-bcf5-f786c8ff1c3b"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 19,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Monday",
+            "time": "2025-05-05T17:00:00Z",
+            "cinema_room": 7,
+            "movie": "72949aaa-ba05-469b-96a8-67828ce2fb61"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 20,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Monday",
+            "time": "2025-05-05T17:00:00Z",
+            "cinema_room": 8,
+            "movie": "ee49f9e2-5460-4172-a1fc-9840b304535d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 21,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Monday",
+            "time": "2025-05-05T17:00:00Z",
+            "cinema_room": 9,
+            "movie": "caa23988-db31-41b8-a3a1-b552d49ddba8"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 22,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Monday",
+            "time": "2025-05-05T20:00:00Z",
+            "cinema_room": 6,
+            "movie": "54a1f1ed-45a7-45fd-b631-cea222b5b681"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 23,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Monday",
+            "time": "2025-05-05T20:00:00Z",
+            "cinema_room": 7,
+            "movie": "d5e0166b-ccda-40ea-abcb-1ea8bba47fdf"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 24,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Monday",
+            "time": "2025-05-05T20:00:00Z",
+            "cinema_room": 8,
+            "movie": "aa85824e-648c-4228-9a9d-dfc0723e8c57"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 25,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Monday",
+            "time": "2025-05-05T20:00:00Z",
+            "cinema_room": 9,
+            "movie": "750d718f-8796-468e-87f8-77da0db1d18a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 26,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T11:00:00Z",
+            "cinema_room": 6,
+            "movie": "eb475dff-8885-439a-a061-e697e862fa37"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 27,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T11:00:00Z",
+            "cinema_room": 7,
+            "movie": "567604a5-9580-4681-8dd2-d0dabf22643d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 28,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T11:00:00Z",
+            "cinema_room": 8,
+            "movie": "5dbd53b9-901f-4985-bcf5-f786c8ff1c3b"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 29,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T11:00:00Z",
+            "cinema_room": 9,
+            "movie": "88e625c1-1ac9-41ca-a29b-4dad4c31154a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 30,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T14:00:00Z",
+            "cinema_room": 6,
+            "movie": "ee49f9e2-5460-4172-a1fc-9840b304535d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 31,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T14:00:00Z",
+            "cinema_room": 7,
+            "movie": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 32,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T14:00:00Z",
+            "cinema_room": 8,
+            "movie": "caa23988-db31-41b8-a3a1-b552d49ddba8"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 33,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T14:00:00Z",
+            "cinema_room": 9,
+            "movie": "750d718f-8796-468e-87f8-77da0db1d18a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 34,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T17:00:00Z",
+            "cinema_room": 6,
+            "movie": "28d43942-3cad-4a2f-9d60-fb26e49a83fe"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 35,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T17:00:00Z",
+            "cinema_room": 7,
+            "movie": "7f6db344-9438-49b8-93bf-608246cf1307"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 36,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T17:00:00Z",
+            "cinema_room": 8,
+            "movie": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 37,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T17:00:00Z",
+            "cinema_room": 9,
+            "movie": "72949aaa-ba05-469b-96a8-67828ce2fb61"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 38,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T20:00:00Z",
+            "cinema_room": 6,
+            "movie": "d5e0166b-ccda-40ea-abcb-1ea8bba47fdf"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 39,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T20:00:00Z",
+            "cinema_room": 7,
+            "movie": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 40,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T20:00:00Z",
+            "cinema_room": 8,
+            "movie": "0312abb0-fdb3-46af-8d78-2239265ec5fd"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 41,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Tuesday",
+            "time": "2025-05-06T20:00:00Z",
+            "cinema_room": 9,
+            "movie": "aa85824e-648c-4228-9a9d-dfc0723e8c57"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 42,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T11:00:00Z",
+            "cinema_room": 6,
+            "movie": "7f6db344-9438-49b8-93bf-608246cf1307"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 43,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T11:00:00Z",
+            "cinema_room": 7,
+            "movie": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 44,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T11:00:00Z",
+            "cinema_room": 8,
+            "movie": "ee49f9e2-5460-4172-a1fc-9840b304535d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 45,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T11:00:00Z",
+            "cinema_room": 9,
+            "movie": "567604a5-9580-4681-8dd2-d0dabf22643d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 46,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Tuesday",
+            "time": "2025-05-07T14:00:00Z",
+            "cinema_room": 6,
+            "movie": "750d718f-8796-468e-87f8-77da0db1d18a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 47,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Tuesday",
+            "time": "2025-05-07T14:00:00Z",
+            "cinema_room": 7,
+            "movie": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 48,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T14:00:00Z",
+            "cinema_room": 8,
+            "movie": "5dbd53b9-901f-4985-bcf5-f786c8ff1c3b"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 49,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T14:00:00Z",
+            "cinema_room": 9,
+            "movie": "5dbd53b9-901f-4985-bcf5-f786c8ff1c3b"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 50,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T14:00:00Z",
+            "cinema_room": 9,
+            "movie": "caa23988-db31-41b8-a3a1-b552d49ddba8"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 51,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T17:00:00Z",
+            "cinema_room": 6,
+            "movie": "28d43942-3cad-4a2f-9d60-fb26e49a83fe"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 52,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T17:00:00Z",
+            "cinema_room": 7,
+            "movie": "d5e0166b-ccda-40ea-abcb-1ea8bba47fdf"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 53,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T17:00:00Z",
+            "cinema_room": 8,
+            "movie": "81643fde-dee4-4ee9-a829-386c9710fd3e"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 54,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T17:00:00Z",
+            "cinema_room": 9,
+            "movie": "72949aaa-ba05-469b-96a8-67828ce2fb61"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 55,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T20:00:00Z",
+            "cinema_room": 6,
+            "movie": "54a1f1ed-45a7-45fd-b631-cea222b5b681"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 56,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T20:00:00Z",
+            "cinema_room": 7,
+            "movie": "aa85824e-648c-4228-9a9d-dfc0723e8c57"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 57,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T20:00:00Z",
+            "cinema_room": 8,
+            "movie": "0312abb0-fdb3-46af-8d78-2239265ec5fd"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 58,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Wednesday",
+            "time": "2025-05-07T20:00:00Z",
+            "cinema_room": 9,
+            "movie": "88e625c1-1ac9-41ca-a29b-4dad4c31154a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 59,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Thursday",
+            "time": "2025-05-08T11:00:00Z",
+            "cinema_room": 6,
+            "movie": "aa85824e-648c-4228-9a9d-dfc0723e8c57"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 60,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Thursday",
+            "time": "2025-05-08T11:00:00Z",
+            "cinema_room": 7,
+            "movie": "5dbd53b9-901f-4985-bcf5-f786c8ff1c3b"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 61,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Thursday",
+            "time": "2025-05-08T11:00:00Z",
+            "cinema_room": 8,
+            "movie": "750d718f-8796-468e-87f8-77da0db1d18a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 62,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Thursday",
+            "time": "2025-05-08T11:00:00Z",
+            "cinema_room": 9,
+            "movie": "567604a5-9580-4681-8dd2-d0dabf22643d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 63,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Thursday",
+            "time": "2025-05-08T14:00:00Z",
+            "cinema_room": 6,
+            "movie": "d5e0166b-ccda-40ea-abcb-1ea8bba47fdf"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 64,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Thursday",
+            "time": "2025-05-08T14:00:00Z",
+            "cinema_room": 7,
+            "movie": "72949aaa-ba05-469b-96a8-67828ce2fb61"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 65,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Thursday",
+            "time": "2025-05-08T14:00:00Z",
+            "cinema_room": 8,
+            "movie": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 66,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Thursday",
+            "time": "2025-05-08T14:00:00Z",
+            "cinema_room": 9,
+            "movie": "28d43942-3cad-4a2f-9d60-fb26e49a83fe"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 67,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Thursday",
+            "time": "2025-05-08T17:00:00Z",
+            "cinema_room": 6,
+            "movie": "81643fde-dee4-4ee9-a829-386c9710fd3e"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 68,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Thursday",
+            "time": "2025-05-08T17:00:00Z",
+            "cinema_room": 7,
+            "movie": "0312abb0-fdb3-46af-8d78-2239265ec5fd"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 69,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Thursday",
+            "time": "2025-05-08T17:00:00Z",
+            "cinema_room": 8,
+            "movie": "54a1f1ed-45a7-45fd-b631-cea222b5b681"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 70,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Thursday",
+            "time": "2025-05-08T17:00:00Z",
+            "cinema_room": 9,
+            "movie": "88e625c1-1ac9-41ca-a29b-4dad4c31154a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 71,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Thursday",
+            "time": "2025-05-08T20:00:00Z",
+            "cinema_room": 6,
+            "movie": "eb475dff-8885-439a-a061-e697e862fa37"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 72,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Thursday",
+            "time": "2025-05-08T20:00:00Z",
+            "cinema_room": 7,
+            "movie": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 73,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Thursday",
+            "time": "2025-05-08T20:00:00Z",
+            "cinema_room": 8,
+            "movie": "ee49f9e2-5460-4172-a1fc-9840b304535d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 74,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Thursday",
+            "time": "2025-05-08T20:00:00Z",
+            "cinema_room": 9,
+            "movie": "7f6db344-9438-49b8-93bf-608246cf1307"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 75,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Friday",
+            "time": "2025-05-09T11:00:00Z",
+            "cinema_room": 6,
+            "movie": "28d43942-3cad-4a2f-9d60-fb26e49a83fe"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 76,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Friday",
+            "time": "2025-05-09T11:00:00Z",
+            "cinema_room": 7,
+            "movie": "72949aaa-ba05-469b-96a8-67828ce2fb61"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 77,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Friday",
+            "time": "2025-05-09T11:00:00Z",
+            "cinema_room": 8,
+            "movie": "0312abb0-fdb3-46af-8d78-2239265ec5fd"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 78,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Friday",
+            "time": "2025-05-09T11:00:00Z",
+            "cinema_room": 9,
+            "movie": "aa85824e-648c-4228-9a9d-dfc0723e8c57"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 79,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Friday",
+            "time": "2025-05-09T14:00:00Z",
+            "cinema_room": 6,
+            "movie": "54a1f1ed-45a7-45fd-b631-cea222b5b681"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 80,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Friday",
+            "time": "2025-05-09T14:00:00Z",
+            "cinema_room": 7,
+            "movie": "7f6db344-9438-49b8-93bf-608246cf1307"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 81,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Friday",
+            "time": "2025-05-09T14:00:00Z",
+            "cinema_room": 8,
+            "movie": "567604a5-9580-4681-8dd2-d0dabf22643d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 82,
+        "fields": {
+            "time_string": "14:00",
+            "day": "Friday",
+            "time": "2025-05-09T14:00:00Z",
+            "cinema_room": 9,
+            "movie": "88e625c1-1ac9-41ca-a29b-4dad4c31154a"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 83,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Friday",
+            "time": "2025-05-09T17:00:00Z",
+            "cinema_room": 6,
+            "movie": "eb475dff-8885-439a-a061-e697e862fa37"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 84,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Friday",
+            "time": "2025-05-09T17:00:00Z",
+            "cinema_room": 7,
+            "movie": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 85,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Friday",
+            "time": "2025-05-09T17:00:00Z",
+            "cinema_room": 8,
+            "movie": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 86,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Friday",
+            "time": "2025-05-09T17:00:00Z",
+            "cinema_room": 9,
+            "movie": "81643fde-dee4-4ee9-a829-386c9710fd3e"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 87,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Friday",
+            "time": "2025-05-09T20:00:00Z",
+            "cinema_room": 6,
+            "movie": "5dbd53b9-901f-4985-bcf5-f786c8ff1c3b"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 88,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Friday",
+            "time": "2025-05-09T20:00:00Z",
+            "cinema_room": 7,
+            "movie": "ee49f9e2-5460-4172-a1fc-9840b304535d"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 89,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Friday",
+            "time": "2025-05-09T20:00:00Z",
+            "cinema_room": 8,
+            "movie": "caa23988-db31-41b8-a3a1-b552d49ddba8"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 90,
+        "fields": {
+            "time_string": "20:00",
+            "day": "Friday",
+            "time": "2025-05-09T20:00:00Z",
+            "cinema_room": 9,
+            "movie": "d5e0166b-ccda-40ea-abcb-1ea8bba47fdf"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 91,
+        "fields": {
+            "time_string": "11:00",
+            "day": "Saturday",
+            "time": "2025-05-10T11:00:00Z",
+            "cinema_room": 6,
+            "movie": "81643fde-dee4-4ee9-a829-386c9710fd3e"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 92,
+        "fields": {
+            "time_string": "17:00",
+            "day": "Saturday",
+            "time": "2025-05-10T17:00:00Z",
+            "cinema_room": 8,
+            "movie": "81643fde-dee4-4ee9-a829-386c9710fd3e"
+        }
+    },
+    {
+        "model": "movies.showing",
+        "pk": 98,
+        "fields": {
+            "time_string": "22:00",
+            "day": "Friday",
+            "time": "2025-05-01T22:00:00Z",
+            "cinema_room": 6,
+            "movie": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa"
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 12,
+        "fields": {
+            "movie": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45",
+            "title": "",
+            "review": "Must Watch",
+            "rating": 3.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 13,
+        "fields": {
+            "movie": "7f6db344-9438-49b8-93bf-608246cf1307",
+            "title": "",
+            "review": "Good Movie",
+            "rating": 4.0,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 14,
+        "fields": {
+            "movie": "81643fde-dee4-4ee9-a829-386c9710fd3e",
+            "title": "",
+            "review": "Great Movie",
+            "rating": 3.0,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 15,
+        "fields": {
+            "movie": "567604a5-9580-4681-8dd2-d0dabf22643d",
+            "title": "",
+            "review": "Amazing",
+            "rating": 4.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 16,
+        "fields": {
+            "movie": "28d43942-3cad-4a2f-9d60-fb26e49a83fe",
+            "title": "",
+            "review": "Nice Story",
+            "rating": 2.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 17,
+        "fields": {
+            "movie": "caa23988-db31-41b8-a3a1-b552d49ddba8",
+            "title": "",
+            "review": "Great Vibes",
+            "rating": 3.0,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 18,
+        "fields": {
+            "movie": "5dbd53b9-901f-4985-bcf5-f786c8ff1c3b",
+            "title": "",
+            "review": "Wonderful Movie",
+            "rating": 3.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 19,
+        "fields": {
+            "movie": "0312abb0-fdb3-46af-8d78-2239265ec5fd",
+            "title": "",
+            "review": "An enthusiastic Movie",
+            "rating": 3.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 20,
+        "fields": {
+            "movie": "54a1f1ed-45a7-45fd-b631-cea222b5b681",
+            "title": "",
+            "review": "Fabulous movie",
+            "rating": 4.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 21,
+        "fields": {
+            "movie": "72949aaa-ba05-469b-96a8-67828ce2fb61",
+            "title": "",
+            "review": "Nice to Watch",
+            "rating": 2.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 22,
+        "fields": {
+            "movie": "eb475dff-8885-439a-a061-e697e862fa37",
+            "title": "",
+            "review": "heartful story",
+            "rating": 3.0,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 23,
+        "fields": {
+            "movie": "3d241b8d-a87f-43c4-8d8f-f0abb226deaa",
+            "title": "",
+            "review": "Not bad Movie",
+            "rating": 3.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 24,
+        "fields": {
+            "movie": "d5e0166b-ccda-40ea-abcb-1ea8bba47fdf",
+            "title": "",
+            "review": "Good Movie",
+            "rating": 2.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 25,
+        "fields": {
+            "movie": "aa85824e-648c-4228-9a9d-dfc0723e8c57",
+            "title": "",
+            "review": "Must Watch",
+            "rating": 4.0,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 26,
+        "fields": {
+            "movie": "ee49f9e2-5460-4172-a1fc-9840b304535d",
+            "title": "",
+            "review": "Excellent Movie",
+            "rating": 3.5,
+            "created_date": "2025-04-21",
+            "author": 8
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 27,
+        "fields": {
+            "movie": "85448cb2-bef5-4ea2-bb1c-beb38d0e8b45",
+            "title": "",
+            "review": "Great Movie!",
+            "rating": 3.5,
+            "created_date": "2025-04-22",
+            "author": 9
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 28,
+        "fields": {
+            "movie": "88e625c1-1ac9-41ca-a29b-4dad4c31154a",
+            "title": "",
+            "review": "One of The Best!!",
+            "rating": 5.0,
+            "created_date": "2025-04-22",
+            "author": 9
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 29,
+        "fields": {
+            "movie": "81643fde-dee4-4ee9-a829-386c9710fd3e",
+            "title": "Must Watch",
+            "review": "I'm going to recommend this one to all my friends!",
+            "rating": 5.0,
+            "created_date": "2025-04-22",
+            "author": 9
+        }
+    },
+    {
+        "model": "movies.review",
+        "pk": 30,
+        "fields": {
+            "movie": "81643fde-dee4-4ee9-a829-386c9710fd3e",
+            "title": "",
+            "review": "",
+            "rating": 4.5,
+            "created_date": "2025-04-23",
+            "author": 4
+        }
+    }
+]
