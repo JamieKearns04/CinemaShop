@@ -1,25 +1,36 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h1>Booking Confirmed!</h1>
-  <p>Thank you for booking with us. Here are your tickets:</p>
+<div class="container text-center">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <h1 class="mb-4">Booking Confirmed!</h1>
+      <p class="lead mb-5">Thank you for booking with us. Here are your tickets:</p>
 
-  {% for ticket in booking.ticket_set.all %}
-    <div>
-      <h3>Ticket for {{ ticket.booking.showing.movie.title }}</h3>
-      <p>Seat: {{ ticket.seat.seat_number }}</p>
-      <p>Screen: {{ ticket.booking.showing.cinema_room.name }}</p>
-      <p>Time: {{ ticket.booking.showing.time }}</p>
-      <p>Ticket Type: {{ ticket.get_ticket_type_display }}</p>
-      <p>Price: €{{ ticket.price }}</p>
-      <img src="{{ ticket.qr_code.url }}" style="width: 300px" alt="QR Code for Seat {{ ticket.seat.seat_number }}">
+      {% for ticket in booking.ticket_set.all %}
+        <div class="success-container card mb-4 mx-auto" style="max-width: 500px;">
+          <div class="card-body">
+            <h3 class="card-title">{{ ticket.booking.showing.movie.title }}</h3>
+            <div class="card-text">
+              <p>Seat: {{ ticket.seat.seat_number }}</p>
+              <p>Screen: {{ ticket.booking.showing.cinema_room.name }}</p>
+              <p>Time: {{ ticket.booking.showing.time }}</p>
+              <p>Ticket Type: {{ ticket.get_ticket_type_display }}</p>
+              <p>Price: €{{ ticket.price }}</p>
+              <div class="d-flex justify-content-center">
+                <img src="{{ ticket.qr_code.url }}" class="img-fluid" style="width: 250px;" alt="QR Code">
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+
+      <div class="mt-4">
+        <a href="{% url 'order_history' %}" class="btn btn-info px-4">
+          View Order History
+        </a>
+      </div>
     </div>
-    <hr>
-  {% endfor %}
-
-  <div class="mt-3">
-    <a href="{% url 'order_history' %}" class="btn btn-info">
-        Order History
-    </a>
+  </div>
 </div>
 {% endblock %}

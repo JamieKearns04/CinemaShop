@@ -8,11 +8,11 @@
     <a href="{% url 'order_history' %}">Order History</a>
 </p>
 
-<div class="history_container mt-0 m-5 mb-0">
+<div class="history_container mt-0 mb-0 m-5">
     <h2 class="text-center">Your Order History</h2>
     
     {% if bookings %}
-        <div class="list-group mt-0 m-5">
+        <div class="list-group mt-0 m-5 mb-0">
             {% for booking in bookings %}
                 <a href="{% url 'order_details' booking.id %}" class="list-group-item list-group-item-action">
                     <div class="d-flex w-100 justify-content-between">
