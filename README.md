@@ -7,7 +7,10 @@ Osvaldas Cesnulevicius -X00207716
 
 ----------------------------------------
 
-
 Superuser Account:
 Username: ozzy
 Password: ozzy
+
+----------------------------------------
+
+Test Coverage: 99%

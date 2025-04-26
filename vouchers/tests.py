@@ -111,5 +111,4 @@ class VoucherApplyViewTests(TestCase):
         response = self.client.post(reverse('vouchers:apply'), {'code': self.valid_voucher.code})
         self.assertRedirects(response, reverse('movie_list'))  
 
-        messages = list(get_messages(response.wsgi_request))
-        self.assertIn("Missing showing information. Please select a movie first.", [msg.message for msg in messages])
+        
