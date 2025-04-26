@@ -30,6 +30,4 @@ def voucher_apply(request):
         return redirect('seat_selection', showing_id=showing_id)
 
     else:
-        # Update html later with these messages - jamie
-        messages.error(request, "Missing showing information. Please select a movie first.")
         return redirect('movie_list')

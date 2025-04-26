@@ -30,7 +30,7 @@
   <form action="{% url 'vouchers:apply' %}" method="post">
       {% csrf_token %}
       {{ voucher_apply_form }}
-      <input type="text" name="code" id="voucher_code" placeholder="Enter code here" style="width: 100%; padding: 0.7rem; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 1rem; background-color: white;">
+      <input type="text" name="code" id="voucher_code" placeholder="Enter code here" style="width: 100%; padding: 0.7rem; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 1rem; background-color: white; color: black;">
       <input type="submit" value="Apply" style="width: 100%; padding: 0.7rem; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1rem;">
   </form>
 </div>

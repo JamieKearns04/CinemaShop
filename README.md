@@ -9,5 +9,5 @@ Osvaldas Cesnulevicius -X00207716
 
 
 Superuser Account:
-Username: 
-Password: 
+Username: ozzy
+Password: ozzy
