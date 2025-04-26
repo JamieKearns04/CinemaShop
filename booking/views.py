@@ -110,7 +110,7 @@ def process_booking(request):
         booking = Booking.objects.create(
             user=request.user,
             showing=showing,
-            stripe_payment_id=session.id,
+            stripe_payment_id=session['id'],
             status='success',
             voucher=voucher,
             discount=discount
@@ -141,7 +141,7 @@ TIME: {showing.time.strftime('%d %b %Y %H:%M')}"""
             ticket.qr_code.save(f'qr_{ticket.id}.png', File(buffer))
             ticket.save()
 
-        return redirect(session.url)
+        return redirect(session['url'])
     return redirect('home')
 
 def booking_success(request):
