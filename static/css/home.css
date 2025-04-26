@@ -173,6 +173,14 @@
     #whatsHot {
         width: 60%;
     }
+
+    .homepage_text {
+        border-radius: 1rem;
+        padding: 0.1rem;
+    }
+    .homepage_content {
+        padding: 0.1rem;
+    }
 }
 
 /*Small Tablet*/
