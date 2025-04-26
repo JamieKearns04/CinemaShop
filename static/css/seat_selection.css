@@ -1,6 +1,6 @@
 .seats {
   display: grid;
-  grid-template-columns: repeat(10, 1fr);
+  grid-template-columns: repeat(10, minmax(60px, 1fr));
   gap: 10px;
   margin: 20px 0;
 }
@@ -46,14 +46,20 @@
   justify-content: center;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1060px) {
   .seats {
-    grid-template-columns: repeat(5, 1fr) !important;
+    grid-template-columns: repeat(5, minmax(60px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .seats {
+    grid-template-columns: repeat(3, minmax(60px, 1fr));
   }
 }
 
 @media (max-width: 400px) {
   .seats {
-    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-columns: repeat(2, minmax(60px, 1fr));
   }
 }
